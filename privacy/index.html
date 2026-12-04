@@ -73,6 +73,7 @@ html[data-lang="ar"] [data-l="ar"],html[data-lang="en"] [data-l="en"]{display:re
     <p>بيانات التوظيف التي تضيفها جهة عملك: الرقم الوظيفي والمسمّى الوظيفي والفرع، وجداول الدوام، وطلبات الإجازة والاستئذان والطلبات الأخرى وتعليقاتها وحالتها، والمكافآت والجزاءات المعتمدة، ومستنداتك. لا تُعرض بيانات الراتب أو الحساب البنكي في تطبيق الجوال.</p>
     <p>الموقع عند تسجيل الحضور فقط: عند الضغط على «تسجيل الحضور» يُقرأ موقعك الدقيق مرة واحدة ويُرسل مع دقته، ويُحفظ مع سجل الحضور الإحداثيات والدقة والمسافة عن موقع العمل، للتحقق من وجودك في الموقع المخصّص. لا يقرأ التطبيق موقعك في الخلفية ولا في أي وقت آخر.</p>
     <p>بيانات الإشعارات: إذا سمحت بالإشعارات، يُحفظ رمز الإشعارات الخاص بجهازك ونوع الجهاز (iOS) ولغة التطبيق، لإرسال الإشعارات إلى جهازك فقط. عند تسجيل الخروج يطلب التطبيق حذف الرمز من حسابك. إذا لم يكن الجهاز متصلًا بالإنترنت في تلك اللحظة، يكتمل تسجيل الخروج على الجهاز لكن قد يبقى الرمز مسجّلًا، إلى أن يبلغنا مزوّد الإشعارات أنه لم يعد صالحًا (مثلًا بعد حذف التطبيق)، أو يُنقل إلى الحساب الذي يسجّل الدخول بعدها على الجهاز نفسه. خلال ذلك قد تصل إلى الجهاز إشعارات بنص عام لا تُعرض تفاصيلها إلا بعد تسجيل الدخول، ويمكنك إيقاف الإشعارات من إعدادات الجهاز في أي وقت.</p>
+    <p>سجلات الأمان: عند تسجيل الدخول وأثناء استخدام التطبيق، يسجّل مزوّد خدمة تسجيل الدخول (Supabase) معلومات تقنية عن الاتصال مرتبطة بحسابك: عنوان IP، ووكيل المستخدم (User Agent) الذي يبيّن نوع التطبيق ونظام الجهاز وإصداره، وأوقات تسجيل الدخول ونشاط الجلسة. نستخدمها فقط لتشغيل جلسات تسجيل الدخول وحماية الحسابات وكشف الوصول غير المصرّح به، ولا نستخدمها لتحديد موقعك أو للتحليلات أو للإعلان.</p>
     <p>بيانات تبقى على جهازك فقط: رمز الجلسة (في التخزين الآمن للجهاز)، ولغة التطبيق، وتفضيلات الإشعارات، وإعداد Face ID. بيانات Face ID يتعامل معها نظام iOS ولا تصل إلينا ولا إلى التطبيق أبدًا.</p>
   </section>
   <section class="card" id="ar-not-collected">
@@ -96,7 +97,7 @@ html[data-lang="ar"] [data-l="ar"],html[data-lang="en"] [data-l="en"]{display:re
   </section>
   <section class="card" id="ar-retention">
     <h2>مدة الاحتفاظ</h2>
-    <p>نحتفظ ببيانات التوظيف وسجلات الحضور ما دام حساب جهة عملك فعّالًا، أو وفق سياسة جهة عملك والمدد التي يفرضها القانون. يُحذف رمز الإشعارات عند تسجيل الخروج إذا كان الجهاز متصلًا بالإنترنت، وإلا فعندما يبلغنا مزوّد الإشعارات أنه لم يعد صالحًا أو عند تسجيل دخول حساب آخر على الجهاز نفسه.</p>
+    <p>نحتفظ ببيانات التوظيف وسجلات الحضور ما دام حساب جهة عملك فعّالًا، أو وفق سياسة جهة عملك والمدد التي يفرضها القانون. يُحذف رمز الإشعارات عند تسجيل الخروج إذا كان الجهاز متصلًا بالإنترنت، وإلا فعندما يبلغنا مزوّد الإشعارات أنه لم يعد صالحًا أو عند تسجيل دخول حساب آخر على الجهاز نفسه. تُحفظ سجلات الأمان المدة اللازمة لحماية الحسابات وتشغيل خدمة تسجيل الدخول فقط.</p>
   </section>
   <section class="card" id="ar-rights">
     <h2>حقوقك وحذف الحساب</h2>
@@ -134,6 +135,7 @@ html[data-lang="ar"] [data-l="ar"],html[data-lang="en"] [data-l="en"]{display:re
     <p>Employment data added by your employer: employee number, job title and branch, work schedules, leave, permission and other requests with their comments and status, approved bonuses and penalties, and your documents. Salary and bank details are not shown in the mobile app.</p>
     <p>Location, only when you record attendance: when you tap Record attendance, your precise location is read once and sent with its accuracy. The coordinates, the accuracy and the distance from your work location are stored with that attendance record, to confirm that you are at your assigned location. The app does not read your location in the background or at any other time.</p>
     <p>Notification data: if you allow notifications, your device's push token, the device platform (iOS) and the app language are stored, only to send notifications to your device. When you sign out, the app asks for the token to be removed from your account. If the device is offline at that moment, sign-out still completes on the device, but the token may stay registered until the notification provider reports that it is no longer valid (for example after the app is deleted), or until another account signs in on the same device and the token moves to it. Meanwhile the device may receive notifications with generic text, whose details are shown only after signing in; you can turn notifications off in your device settings at any time.</p>
+    <p>Security logs: when you sign in and while you use the app, the sign-in provider (Supabase) records technical connection information linked to your account: your IP address, the user agent (which shows the app, device system and its version), and the times of sign-in and session activity. We use it only to run sign-in sessions, protect accounts and detect unauthorised access. We do not use it to determine your location, for analytics or for advertising.</p>
     <p>Data that stays on your device: the session token (in the device's secure storage), the app language, notification preferences and the Face ID setting. Face ID data is handled by iOS and never reaches us or the app.</p>
   </section>
   <section class="card" id="en-not-collected">
@@ -157,7 +159,7 @@ html[data-lang="ar"] [data-l="ar"],html[data-lang="en"] [data-l="en"]{display:re
   </section>
   <section class="card" id="en-retention">
     <h2>Retention</h2>
-    <p>Employment data and attendance records are kept while your employer's account is active, or as your employer's policy and the law require. The push token is deleted when you sign out while the device is online; otherwise when the notification provider reports it is no longer valid, or when another account signs in on the same device.</p>
+    <p>Employment data and attendance records are kept while your employer's account is active, or as your employer's policy and the law require. The push token is deleted when you sign out while the device is online; otherwise when the notification provider reports it is no longer valid, or when another account signs in on the same device. Security logs are kept only as long as needed to protect accounts and run the sign-in service.</p>
   </section>
   <section class="card" id="en-rights">
     <h2>Your rights and account deletion</h2>
