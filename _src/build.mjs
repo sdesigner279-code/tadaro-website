@@ -34,6 +34,10 @@ export const CFG = {
   countries: [['KW', '965', 'KWD'], ['SA', '966', 'SAR'], ['AE', '971', 'AED'], ['QA', '974', 'QAR'], ['BH', '973', 'BHD'], ['OM', '968', 'OMR'],
     ['IQ', '964', 'IQD'], ['EG', '20', 'EGP'], ['JO', '962', 'JOD'], ['SY', '963', 'USD']],
   areaServed: ['KW', 'SA', 'AE', 'QA', 'BH', 'OM'],
+  // Official third-party profiles of TADARO, used as sameAs in the structured data. Add a listing here (e.g. its SaaSHub page) only once it is live and verified.
+  profiles: ['https://apps.apple.com/kw/app/id6842859874'],
+  // Names Google and other search engines may use for the site and the brand, in addition to TADARO.
+  altNames: ['TADARO HR', 'تادارو', 'تدارو'],
 };
 
 /* ---------- Icons (stroke, 24px grid) ---------- */
@@ -220,19 +224,28 @@ function jsonld(lang, page) {
   const t = T[lang];
   const contact = { '@type': 'ContactPoint', contactType: 'customer support', telephone: CFG.phone, areaServed: CFG.areaServed, availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
-  const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', alternateName: ['تادارو', 'تدارو'], description: ABOUT[lang].short, url: `${CFG.site}/`, sameAs: [CFG.ios], logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
+  const A = ABOUT[lang], ORG = { '@id': `${CFG.site}/#org` };
+  const logo = { '@type': 'ImageObject', '@id': `${CFG.site}/#logo`, url: `${CFG.site}/assets/icons/icon-512.png`, contentUrl: `${CFG.site}/assets/icons/icon-512.png`, width: 512, height: 512, caption: 'TADARO' };
+  const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', alternateName: CFG.altNames, description: A.short, disambiguatingDescription: A.disamb,
+    url: `${CFG.site}/`, logo, image: { '@id': `${CFG.site}/#logo` }, sameAs: CFG.profiles, telephone: CFG.phone, contactPoint: [contact], areaServed: CFG.areaServed,
+    knowsAbout: lang === 'ar' ? ['إدارة الموارد البشرية', 'الحضور والانصراف', 'جداول المناوبات', 'إدارة الإجازات'] : ['Human resources management', 'Time and attendance', 'Shift scheduling', 'Leave management'] };
   if (CFG.email) org.email = CFG.email;
-  const site = { '@type': 'WebSite', '@id': `${CFG.site}/#website`, url: `${CFG.site}/`, name: 'TADARO', inLanguage: ['ar', 'en'], publisher: { '@id': `${CFG.site}/#org` } };
+  const site = { '@type': 'WebSite', '@id': `${CFG.site}/#website`, url: `${CFG.site}/`, name: 'TADARO', alternateName: CFG.altNames, description: A.short, inLanguage: ['ar', 'en'], publisher: ORG };
   const plans = [['STARTER', 12, 120], ['BUSINESS', 25, 250], ['PRO', 45, 450]];
-  const app = { '@type': 'SoftwareApplication', '@id': `${CFG.site}/#software`, name: 'TADARO', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Human Resources',
-    operatingSystem: 'Web, Windows, macOS, iOS', url: abs(lang, 'home'), description: t.meta.home.desc, inLanguage: lang, publisher: { '@id': `${CFG.site}/#org` },
+  const screenshots = ['home', 'approve', 'documents', 'team', 'notifications'].map((n) => `${CFG.site}/assets/img/app-${n}-720.webp`);
+  const app = { '@type': 'SoftwareApplication', '@id': `${CFG.site}/#software`, name: 'TADARO', alternateName: 'TADARO HR', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Human Resources',
+    operatingSystem: 'Web, Windows, macOS, iOS', url: abs(lang, 'home'), description: t.meta.home.desc, disambiguatingDescription: A.disamb, inLanguage: lang, publisher: ORG, provider: ORG,
+    image: { '@id': `${CFG.site}/#logo` }, screenshot: screenshots, featureList: A.featureList, softwareHelp: { '@type': 'CreativeWork', url: `${CFG.site}/support/` },
+    downloadUrl: CFG.ios, installUrl: CFG.app, sameAs: [CFG.ios], hasPart: { '@id': `${CFG.site}/#ios-app` },
     offers: plans.flatMap(([n, m, y]) => [
       { '@type': 'Offer', name: `${n} — ${t.price.monthly}`, price: m.toFixed(3), priceCurrency: 'KWD', url: abs(lang, 'pricing'), priceSpecification: { '@type': 'UnitPriceSpecification', price: m.toFixed(3), priceCurrency: 'KWD', billingDuration: 'P1M' } },
       { '@type': 'Offer', name: `${n} — ${t.price.yearly}`, price: y.toFixed(3), priceCurrency: 'KWD', url: abs(lang, 'pricing'), priceSpecification: { '@type': 'UnitPriceSpecification', price: y.toFixed(3), priceCurrency: 'KWD', billingDuration: 'P1Y' } },
     ]) };
+  const iosApp = { '@type': 'MobileApplication', '@id': `${CFG.site}/#ios-app`, name: 'TADARO', alternateName: 'TADARO HR', operatingSystem: 'iOS 16.4', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Human Resources',
+    url: CFG.ios, installUrl: CFG.ios, downloadUrl: CFG.ios, sameAs: [CFG.ios], inLanguage: ['ar', 'en'], publisher: ORG, screenshot: screenshots, isPartOf: { '@id': `${CFG.site}/#software` }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KWD' } };
   const graph = [org, site];
-  if (page === 'home' || page === 'pricing' || page === 'features' || page.startsWith('sol:') || page.startsWith('guide:') || page === 'about') graph.push(app);
-  if (page === 'platforms') graph.push({ '@type': 'MobileApplication', name: 'TADARO', operatingSystem: 'iOS 16.4', applicationCategory: 'BusinessApplication', installUrl: CFG.ios, downloadUrl: CFG.ios, inLanguage: ['ar', 'en'], publisher: { '@id': `${CFG.site}/#org` }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KWD' } });
+  if (page === 'home' || page === 'pricing' || page === 'features' || page === 'platforms' || page.startsWith('sol:') || page.startsWith('guide:') || page === 'about') graph.push(app);
+  if (page === 'home' || page === 'platforms' || page === 'about') graph.push(iosApp);
   const m = meta(lang, page);
   if (page === 'faq') graph.push(faqNode(lang, FAQ[lang].flatMap((g) => g.items)));
   if (page.startsWith('sol:')) graph.push(faqNode(lang, SOL[lang].pages[page.slice(4)].faq));
