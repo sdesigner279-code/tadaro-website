@@ -5,7 +5,7 @@
 
 const ar = {
   meta: {
-    home: { title: 'TADARO | برنامج الموارد البشرية والحضور والانصراف في الكويت والخليج', desc: 'TADARO منصة سحابية لإدارة الموارد البشرية: الحضور والانصراف بالموقع الجغرافي، وجداول المناوبات، والإجازات والموافقات، وتنبيهات انتهاء الإقامات. تجربة مجانية 60 يومًا.' },
+    home: { title: 'TADARO | منصة إدارة الموارد البشرية والقوى العاملة', desc: 'TADARO منصة سحابية لإدارة الموارد البشرية والقوى العاملة: الحضور بالموقع الجغرافي، والمناوبات، والإجازات، والمستندات، بالعربية والإنجليزية. تجربة مجانية 60 يومًا.' },
     features: { title: 'مزايا TADARO | إدارة الموظفين والحضور بالموقع الجغرافي', desc: 'ملفات الموظفين، وتسجيل الحضور والانصراف بالموقع الجغرافي، وجداول المناوبات، والإجازات والاستئذان، والمستندات وتنبيهات انتهائها، والمكافآت والجزاءات، والصلاحيات حسب الدور.' },
     platforms: { title: 'تحميل TADARO | تطبيق الحضور على iPhone والويب وWindows وmacOS', desc: 'استخدم TADARO من المتصفح، أو ثبّته على Windows وmacOS، أو حمّل تطبيق iPhone من App Store. تطبيق Android قريبًا. جميع المنصات ضمن الاشتراك نفسه.' },
     pricing: { title: 'أسعار TADARO | باقات برنامج الموارد البشرية بالدينار الكويتي', desc: 'باقات TADARO تبدأ من 12 د.ك شهريًا. اشتراك شهري أو سنوي يوفّر قيمة شهرين، بدون رسوم تأسيس، مع تجربة مجانية 60 يومًا بدون بطاقة بنكية.' },
@@ -27,7 +27,7 @@ const ar = {
   },
   waFloat: 'تواصل معنا عبر واتساب', waShort: 'واتساب',
   footer: {
-    about: 'منصة سحابية لإدارة الموارد البشرية والحضور والانصراف، مصممة للشركات في الكويت والخليج والعالم العربي.',
+    about: 'منصة سحابية لإدارة الموارد البشرية والقوى العاملة، للشركات في كل مكان، بالعربية والإنجليزية.',
     product: 'المنصة', help: 'المساعدة', contact: 'تواصل معنا', support: 'الدعم الفني', privacy: 'سياسة الخصوصية', kwd: 'الأسعار بالدينار الكويتي، مع عرض تقريبي بعملات أخرى', trial: 'طلب تجربة مجانية',
   },
   alt: {
@@ -86,7 +86,7 @@ const ar = {
     },
   },
   price: {
-    eyebrow: 'الأسعار', h2: 'أسعار واضحة بالدينار الكويتي.', lead: 'جميع الباقات تشمل كل المزايا، والفرق فقط في عدد الموظفين والفروع. ويمكنك عرض سعر تقريبي بعملة بلدك.',
+    eyebrow: 'الأسعار', h2: 'أسعار واضحة بالدينار الكويتي والدولار الأمريكي.', lead: 'جميع الباقات تشمل كل المزايا، والفرق فقط في عدد الموظفين والفروع. ويمكنك عرض سعر تقريبي بعملة بلدك.',
     plansTitle: 'الباقات', cur: 'د.ك', monthly: 'شهري', yearly: 'سنوي', billing: 'مدة الاشتراك', perMonth: 'شهريًا', perYear: 'سنويًا',
     orYearly: (y) => `أو ${y} د.ك سنويًا`, twoFree: 'شهران مجانًا مقارنةً بالاشتراك الشهري', saveBadge: 'الاشتراك السنوي يوفّر قيمة شهرين', recommended: 'الأنسب للشركات المتنامية',
     for: { STARTER: 'للشركات الصغيرة ذات الفرع الواحد.', BUSINESS: 'للشركات المتنامية بعدة فروع.', PRO: 'للشركات الكبيرة متعددة الفروع.', ENTERPRISE: 'للمجموعات والمؤسسات الكبيرة.' },
@@ -96,8 +96,8 @@ const ar = {
     custom: 'سعر مخصص', customNote: 'حسب عدد الموظفين والفروع', over100: 'أكثر من 100 موظف', asNeeded: 'فروع حسب الحاجة', quote: 'اطلب عرض سعر',
     inclTitle: 'مشمول في جميع الباقات', inclLead: 'لا توجد مزايا محجوبة عن أي باقة؛ اختر حسب حجم فريق العمل فقط.',
     inclItems: ['تجربة مجانية 60 يومًا', 'بدون رسوم تأسيس', 'الويب وWindows وmacOS وiOS', 'تطبيق Android عند إطلاقه', 'جميع مزايا المنصة الحالية', 'الدعم الفني عبر واتساب والهاتف والبريد الإلكتروني'],
-    fine: 'الدينار الكويتي هو عملة التسعير الأساسية. الأسعار بالعملات الأخرى تقديرية للاسترشاد فقط، وتعتمد على أسعار صرف تقريبية، وقد يختلف المبلغ الفعلي. الاشتراك شهري أو سنوي، ولا يوجد اشتراك مدى الحياة.',
-    fxLabel: 'عرض السعر بعملة', fxBase: 'الدينار الكويتي (الأساسي)', fxApprox: 'حوالي', fxMsg: 'ما يعادل تقريبًا {v} {c}',
+    fine: 'الدينار الكويتي هو عملة التسعير الأساسية. السعر المعروض بالدولار الأمريكي تقريبي (1 د.ك ≈ 3.25 دولار)، والأسعار بالعملات الأخرى تقديرية للاسترشاد فقط، وقد يختلف المبلغ المحصّل حسب سعر الصرف. الاشتراك شهري أو سنوي، ولا يوجد اشتراك مدى الحياة.',
+    usdName: 'دولار أمريكي', fxLabel: 'عرض السعر بعملة أخرى', fxBase: 'الدينار الكويتي (الأساسي)', fxApprox: 'حوالي', fxMsg: 'ما يعادل تقريبًا {v} {c}',
   },
   offer: {
     eyebrow: 'عرض خاص للعملاء الجدد', h2: 'جرّب TADARO مجانًا لمدة 60 يومًا.', p: 'العرض متاح لجميع العملاء الجدد دون حد لعدد الشركات المستفيدة. بعد انتهاء التجربة تختار الاشتراك الشهري أو السنوي.',
@@ -183,7 +183,7 @@ const ar = {
 
 const en = {
   meta: {
-    home: { title: 'TADARO | HR & Attendance Software for Kuwait and the GCC', desc: 'Cloud HR software for Kuwait and the GCC: GPS attendance, shift schedules, leave approvals and residency expiry alerts. 60-day free trial, no card required.' },
+    home: { title: 'TADARO | HR & Workforce Management Platform', desc: 'TADARO is a cloud HR and workforce platform: GPS attendance, shift schedules, leave approvals and document tracking, in English and Arabic. 60-day free trial.' },
     features: { title: 'Features | Employee Records, GPS Attendance & Approvals — TADARO', desc: 'Employee records, GPS-verified attendance, shift schedules, leave and permission approvals, document expiry tracking, bonuses and penalties, and role-based access.' },
     platforms: { title: 'Download TADARO | iPhone Attendance App, Web, Windows & macOS', desc: 'Use TADARO in your browser, install it on Windows or macOS, or get the iPhone app on the App Store. Android is coming soon. Every platform is included in one subscription.' },
     pricing: { title: 'Pricing | HR & Attendance Software Plans in KWD — TADARO', desc: 'TADARO plans start at 12 KWD a month. Monthly or yearly billing (two months free on yearly), no setup fees, and a 60-day free trial with no card required.' },
@@ -205,7 +205,7 @@ const en = {
   },
   waFloat: 'Chat with us on WhatsApp', waShort: 'WhatsApp',
   footer: {
-    about: 'A cloud HR and attendance platform built for companies in Kuwait, the GCC and the wider Arab world.',
+    about: 'A cloud HR and workforce management platform for companies anywhere, in English and Arabic.',
     product: 'Product', help: 'Help', contact: 'Contact', support: 'Support', privacy: 'Privacy Policy', kwd: 'Prices in KWD, with approximate prices in other currencies', trial: 'Request a free trial',
   },
   alt: {
@@ -264,7 +264,7 @@ const en = {
     },
   },
   price: {
-    eyebrow: 'Pricing', h2: 'Simple pricing in Kuwaiti dinars.', lead: 'Every plan includes every feature; plans differ only by number of employees and branches. You can also view an approximate price in your own currency.',
+    eyebrow: 'Pricing', h2: 'Simple pricing in KWD and USD.', lead: 'Every plan includes every feature; plans differ only by number of employees and branches. You can also view an approximate price in your own currency.',
     plansTitle: 'Plans', cur: 'KWD', monthly: 'Monthly', yearly: 'Yearly', billing: 'Billing period', perMonth: 'month', perYear: 'year',
     orYearly: (y) => `or ${y} KWD billed yearly`, twoFree: 'Two months free vs monthly billing', saveBadge: 'Yearly billing saves two months', recommended: 'Best for growing companies',
     for: { STARTER: 'For small teams with a single location.', BUSINESS: 'For growing companies with several branches.', PRO: 'For larger multi-branch companies.', ENTERPRISE: 'For groups and large organisations.' },
@@ -274,8 +274,8 @@ const en = {
     custom: 'Custom pricing', customNote: 'Based on employees and branches', over100: 'More than 100 employees', asNeeded: 'Branches as needed', quote: 'Request a quote',
     inclTitle: 'Included in every plan', inclLead: 'No features are held back on any plan. Choose by team size only.',
     inclItems: ['60-day free trial', 'No setup fees', 'Web, Windows, macOS and iOS', 'Android app when it launches', 'Every current platform feature', 'Support by WhatsApp, phone and email'],
-    fine: 'Prices are set in Kuwaiti dinars (KWD). Prices in other currencies are estimates for guidance only, based on approximate exchange rates, and the amount charged may differ. Subscriptions are monthly or yearly; there is no lifetime plan.',
-    fxLabel: 'Show prices in', fxBase: 'Kuwaiti dinar (base)', fxApprox: 'About', fxMsg: 'approx. {v} {c}',
+    fine: 'Prices are set in Kuwaiti dinars (KWD). The US dollar price shown is approximate (1 KWD ≈ 3.25 USD), and prices in other currencies are estimates for guidance only, based on approximate exchange rates, and the amount charged may differ. Subscriptions are monthly or yearly; there is no lifetime plan.',
+    usdName: 'USD', fxLabel: 'Also show prices in', fxBase: 'Kuwaiti dinar (base)', fxApprox: 'About', fxMsg: 'approx. {v} {c}',
   },
   offer: {
     eyebrow: 'New customer offer', h2: 'Try TADARO free for 60 days.', p: 'Open to every new customer, with no limit on the number of companies. When the trial ends, choose monthly or yearly billing.',

@@ -26,14 +26,14 @@ export const CFG = {
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
   published: '2026-12-06', // first publication date of the guides and solution pages
-  version: '5',
+  version: '6',
   // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
   // Update by hand from time to time; no live rate service is used.
+  // USD is shown under every price; if you change its rate, update the '1 KWD ≈ … USD' note in price.fine (content.mjs).
   fx: { SAR: 12.2, AED: 11.95, QAR: 11.85, BHD: 1.225, OMR: 1.25, IQD: 4250, EGP: 163, JOD: 2.3, USD: 3.25 },
-  // Countries offered in the trial form: [code, dial code, currency]. The structured data's areaServed lists the core market (Kuwait and the GCC).
+  // Countries offered in the trial form: [code, dial code, currency]. The structured data sets no areaServed: the platform is offered worldwide.
   countries: [['KW', '965', 'KWD'], ['SA', '966', 'SAR'], ['AE', '971', 'AED'], ['QA', '974', 'QAR'], ['BH', '973', 'BHD'], ['OM', '968', 'OMR'],
     ['IQ', '964', 'IQD'], ['EG', '20', 'EGP'], ['JO', '962', 'JOD'], ['SY', '963', 'USD']],
-  areaServed: ['KW', 'SA', 'AE', 'QA', 'BH', 'OM'],
   // Official third-party profiles of TADARO, used as sameAs in the structured data. Add a listing here (e.g. its SaaSHub page) only once it is live and verified.
   profiles: ['https://apps.apple.com/kw/app/id6842859874'],
   // Names Google and other search engines may use for the site and the brand, in addition to TADARO.
@@ -222,12 +222,12 @@ ${noindex ? '' : jsonld(lang, page)}
 
 function jsonld(lang, page) {
   const t = T[lang];
-  const contact = { '@type': 'ContactPoint', contactType: 'customer support', telephone: CFG.phone, areaServed: CFG.areaServed, availableLanguage: ['ar', 'en'] };
+  const contact = { '@type': 'ContactPoint', contactType: 'customer support', telephone: CFG.phone, availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
   const A = ABOUT[lang], ORG = { '@id': `${CFG.site}/#org` };
   const logo = { '@type': 'ImageObject', '@id': `${CFG.site}/#logo`, url: `${CFG.site}/assets/icons/icon-512.png`, contentUrl: `${CFG.site}/assets/icons/icon-512.png`, width: 512, height: 512, caption: 'TADARO' };
   const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', alternateName: CFG.altNames, description: A.short, disambiguatingDescription: A.disamb,
-    url: `${CFG.site}/`, logo, image: { '@id': `${CFG.site}/#logo` }, sameAs: CFG.profiles, telephone: CFG.phone, contactPoint: [contact], areaServed: CFG.areaServed,
+    url: `${CFG.site}/`, logo, image: { '@id': `${CFG.site}/#logo` }, sameAs: CFG.profiles, telephone: CFG.phone, contactPoint: [contact],
     knowsAbout: lang === 'ar' ? ['إدارة الموارد البشرية', 'الحضور والانصراف', 'جداول المناوبات', 'إدارة الإجازات'] : ['Human resources management', 'Time and attendance', 'Shift scheduling', 'Leave management'] };
   if (CFG.email) org.email = CFG.email;
   const site = { '@type': 'WebSite', '@id': `${CFG.site}/#website`, url: `${CFG.site}/`, name: 'TADARO', alternateName: CFG.altNames, description: A.short, inLanguage: ['ar', 'en'], publisher: ORG };
@@ -379,6 +379,8 @@ ${platformCards(lang)}
 
 function pricing(lang, full = false) {
   const t = T[lang], pr = t.price;
+  // Approximate US dollar equivalent, always shown under the KWD price. Display only: plans are priced and billed in KWD.
+  const usd = (kwd) => Math.round(kwd * CFG.fx.USD).toLocaleString('en-US');
   const plans = [['STARTER', 12, 120, 20, 1], ['BUSINESS', 25, 250, 50, 3], ['PRO', 45, 450, 100, 10]];
   const cards = plans.map(([n, m, y, emp, br]) => {
     const featured = n === 'BUSINESS';
@@ -386,6 +388,7 @@ function pricing(lang, full = false) {
     return `<article class="price reveal${featured ? ' featured' : ''}">${featured ? `<span class="badge">${pr.recommended}</span>` : ''}
 <h3>${n}</h3><p class="for">${pr.for[n]}</p>
 <div class="amount"><b class="num monthly-only">${m}</b><b class="num yearly-only">${y}</b><span>${pr.cur} <span class="monthly-only">/ ${pr.perMonth}</span><span class="yearly-only">/ ${pr.perYear}</span></span></div>
+<p class="usd"><span class="monthly-only">${pr.fxApprox} <bdi>${usd(m)}</bdi> ${pr.usdName} / ${pr.perMonth}</span><span class="yearly-only">${pr.fxApprox} <bdi>${usd(y)}</bdi> ${pr.usdName} / ${pr.perYear}</span></p>
 <p class="fx" data-m="${m}" data-y="${y}" hidden></p>
 <p class="per"><span class="monthly-only">${pr.orYearly(y)}</span><span class="yearly-only">${pr.twoFree}</span></p>
 <ul class="limits"><li>${I.users}${pr.upTo(emp)}</li><li>${I.building}${pr.branches(br)}</li></ul>
@@ -398,8 +401,8 @@ function pricing(lang, full = false) {
 <ul class="limits"><li>${I.users}${pr.over100}</li><li>${I.building}${pr.asNeeded}</li></ul>
 <p class="incl">${pr.allIncluded}</p>
 <a class="btn btn-ghost btn-block" href="${wa(t.msg.enterprise)}" ${ext}>${pr.quote}</a></article>`;
-  const fxData = Object.fromEntries(Object.entries(CFG.fx).map(([c, r]) => [c, [r, t.fxSym[c]]]));
-  const fxOpts = `<option value="KWD">${pr.fxBase}</option>` + Object.keys(CFG.fx).map((c) => `<option value="${c}">${t.fxNames[c]}</option>`).join('');
+  const fxData = Object.fromEntries(Object.entries(CFG.fx).filter(([c]) => c !== 'USD').map(([c, r]) => [c, [r, t.fxSym[c]]]));
+  const fxOpts = `<option value="KWD">${pr.fxBase}</option>` + Object.keys(CFG.fx).filter((c) => c !== 'USD').map((c) => `<option value="${c}">${t.fxNames[c]}</option>`).join('');
   return `<div data-pricing data-fx="${esc(JSON.stringify(fxData))}" data-fx-approx="${esc(pr.fxApprox)}" data-fx-msg="${esc(pr.fxMsg)}" data-per-m="${esc(pr.perMonth)}" data-per-y="${esc(pr.perYear)}">${full ? `<h2 class="sr-only">${pr.plansTitle}</h2>` : ''}
 <div class="toggle-wrap"><div class="toggle" role="group" aria-label="${esc(pr.billing)}" data-billing-toggle><button type="button" data-mode="monthly" aria-pressed="true">${pr.monthly}</button><button type="button" data-mode="yearly" aria-pressed="false">${pr.yearly}</button></div><span class="save">${pr.saveBadge}</span>
 <label class="fx-bar js-only">${I.globe}<span>${pr.fxLabel}</span><select data-fx-select>${fxOpts}</select></label></div>
