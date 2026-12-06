@@ -336,7 +336,7 @@ ${platformCards(lang)}
 
 function region(lang, bg = false) {
   const t = T[lang], r = t.region;
-  const chip = ([c]) => (c === 'KW' ? `<li class="hq">${t.countries[c]}<small>${r.hq}</small></li>` : `<li>${t.countries[c]}</li>`);
+  const chip = ([c]) => `<li>${t.countries[c]}</li>`;
   return `<section class="section" id="region"${bg ? ' style="background:var(--bg2)"' : ''}><div class="wrap"><div class="region">
 <div class="reveal"><p class="eyebrow">${r.eyebrow}</p><h2 class="h2">${r.h2}</h2><p class="lead" style="margin-top:16px">${r.lead}</p>${ticks(r.items)}
 <div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.agent)}" ${ext}>${LOGO.whatsapp}${r.agentCta}</a></div></div>
@@ -515,6 +515,7 @@ ${field('plan', tp.plan, `<select id="f-plan" name="plan" data-label="${esc(tp.p
 <button class="btn btn-primary btn-block" type="submit">${LOGO.whatsapp}${tp.submit}</button>
 <p class="form-note">${I.lock}<span>${tp.privacy}</span></p>
 <p class="form-sent" role="status" hidden>${I.check}<span>${tp.sent}</span></p>
+<a class="btn btn-ghost btn-block form-go" href="${wa(t.msg.trial)}" ${ext} hidden>${LOGO.whatsapp}${tp.openWa}</a>
 <noscript><p class="form-note">${tp.noscript} <a href="${wa(t.msg.trial)}" ${ext}>WhatsApp</a></p></noscript>
 </form>`;
   const side = `<aside class="trial-side reveal"><h2>${tp.nextTitle}</h2><ol class="steps-list">${tp.next.map(([h, p]) => `<li><span><b>${h}</b><br>${p}</span></li>`).join('')}</ol>

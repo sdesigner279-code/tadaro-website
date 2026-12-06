@@ -130,9 +130,11 @@
         if (v) lines.push(el.getAttribute('data-label') + ': ' + v);
       });
       var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
-      var w = window.open(url, '_blank');
-      if (w) { try { w.opener = null; } catch (err) {} } else { location.href = url; }
-      var sent = form.querySelector('.form-sent'); if (sent) sent.hidden = false;
+      var w = null; try { w = window.open(url, '_blank'); } catch (err) {}
+      if (w) { try { w.opener = null; } catch (err) {} }
+      var sent = form.querySelector('.form-sent'), go = form.querySelector('.form-go');
+      if (go) { go.href = url; go.hidden = false; }
+      if (sent) sent.hidden = false;
     });
   }
 

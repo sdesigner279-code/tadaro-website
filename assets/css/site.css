@@ -503,3 +503,5 @@ html[dir="rtl"] .field input[dir="ltr"]{text-align:right}
 .countries li.hq{background:var(--ink);border-color:var(--ink);color:#fff}
 .countries li.hq::before{background:#7FD3A5}
 .countries li.hq small{font-size:12px;font-weight:500;color:#BDB7B2}
+.form-go{margin-top:12px}
+.form-go[hidden]{display:none}
