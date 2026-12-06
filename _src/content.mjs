@@ -3,7 +3,7 @@
 
 const ar = {
   meta: {
-    home: { title: 'TADARO | برنامج موارد بشرية وحضور وانصراف للشركات في الكويت والخليج', desc: 'TADARO منصة سحابية لإدارة الموظفين والفروع في الكويت والخليج والدول العربية: حضور وانصراف بالتحقق من الموقع، جداول دوام، إجازات وموافقات، ومتابعة انتهاء المستندات. جرّبها مجانًا 60 يومًا.' },
+    home: { title: 'TADARO | برنامج موارد بشرية وحضور وانصراف للشركات في الكويت', desc: 'TADARO برنامج موارد بشرية وحضور وانصراف للشركات في الكويت: حضور بالتحقق من الموقع، جداول دوام، إجازات وموافقات، ومتابعة انتهاء الإقامات والمستندات. دعم فني 24/7 وتجربة مجانية 60 يومًا.' },
     features: { title: 'مزايا TADARO | نظام إدارة الموظفين والحضور بالموقع الجغرافي', desc: 'تعرّف على مزايا TADARO: ملفات الموظفين، الحضور بالموقع الجغرافي، جداول الدوام والشفتات، الإجازات والاستئذان، المستندات وتنبيهات الانتهاء، المكافآت والجزاءات، والصلاحيات.' },
     platforms: { title: 'تحميل TADARO | تطبيق حضور وانصراف للآيفون والويب وWindows وmacOS', desc: 'استخدم TADARO من المتصفح، أو ثبّته على Windows وmacOS، أو حمّل تطبيق الآيفون من App Store. تطبيق Android قريبًا. جميع المنصات ضمن الاشتراك نفسه.' },
     pricing: { title: 'أسعار TADARO | باقات برنامج الموارد البشرية بالدينار الكويتي', desc: 'باقات TADARO تبدأ من 12 د.ك شهريًا. اشتراك شهري أو سنوي يوفر قيمة شهرين، بدون رسوم تأسيس، وتجربة مجانية 60 يومًا بدون بطاقة بنكية.' },
@@ -26,7 +26,7 @@ const ar = {
   },
   waFloat: 'تواصل معنا عبر واتساب', waShort: 'واتساب',
   footer: {
-    about: 'منصة سحابية لإدارة الموارد البشرية والحضور، للشركات في الكويت والخليج والدول العربية.',
+    about: 'منصة سحابية لإدارة الموارد البشرية والحضور، صُمّمت للشركات في الكويت وتخدم الخليج والدول العربية. دعم فني 24/7.',
     product: 'المنصة', help: 'المساعدة', contact: 'تواصل', support: 'الدعم الفني', privacy: 'سياسة الخصوصية', kwd: 'الأسعار بالدينار الكويتي، مع تحويل تقريبي لعملات الدول العربية', trial: 'طلب تجربة مجانية',
   },
   alt: {
@@ -44,8 +44,8 @@ const ar = {
   hero: {
     pillTag: '60 يومًا', pill: 'تجربة مجانية كاملة — بدون بطاقة بنكية',
     h1: 'موظفوك وفروعك وحضورهم، <em>في منصة واحدة.</em>',
-    lead: 'TADARO يجمع الحضور والانصراف بالتحقق من الموقع، وجداول الدوام، وطلبات الإجازة والموافقات، ومتابعة انتهاء المستندات — على الويب والكمبيوتر والآيفون.',
-    meta: ['بدون رسوم تأسيس', 'بدون التزام', 'الويب وWindows وmacOS وiOS'],
+    lead: 'TADARO يجمع الحضور والانصراف بالتحقق من الموقع، وجداول الدوام، وطلبات الإجازة والموافقات، ومتابعة انتهاء الإقامات والمستندات — للشركات في الكويت، على الويب والكمبيوتر والآيفون.',
+    meta: ['بدون رسوم تأسيس', 'دعم فني 24/7', 'الويب وWindows وmacOS وiOS'],
   },
   value: {
     eyebrow: 'لماذا TADARO', h2: 'أقل أوراق، أقل رسائل متفرقة، وصورة أوضح لكل فرع.',
@@ -119,7 +119,7 @@ const ar = {
     planMsg: (n, mode, p) => `مرحبًا، أرغب في بدء التجربة المجانية لمدة 60 يومًا على منصة TADARO، وأنا مهتم بباقة ${n} (الاشتراك ${mode === 'yearly' ? 'السنوي' : 'الشهري'}: ${p} د.ك).`,
     custom: 'سعر مخصص', customNote: 'حسب عدد الموظفين والفروع', over100: 'أكثر من 100 موظف', asNeeded: 'فروع حسب الحاجة', quote: 'اطلب عرض سعر',
     inclTitle: 'مشمول في كل باقة', inclLead: 'لا توجد مزايا محجوبة عن أي باقة. اختر حسب حجم فريقك فقط.',
-    inclItems: ['تجربة مجانية 60 يومًا', 'بدون رسوم تأسيس', 'الويب وWindows وmacOS وiOS', 'تطبيق Android عند إطلاقه', 'جميع المزايا الحالية للمنصة', 'التواصل عبر واتساب والهاتف'],
+    inclItems: ['تجربة مجانية 60 يومًا', 'بدون رسوم تأسيس', 'الويب وWindows وmacOS وiOS', 'تطبيق Android عند إطلاقه', 'جميع المزايا الحالية للمنصة', 'دعم فني وتواصل 24/7'],
     fine: 'الأسعار الأساسية بالدينار الكويتي. الأسعار بالعملات الأخرى تقريبية للاسترشاد فقط وقد تختلف بحسب سعر الصرف. لا يوجد اشتراك مدى الحياة؛ الاشتراك شهري أو سنوي.',
     fxLabel: 'عرض السعر بعملة', fxBase: 'الدينار الكويتي (الأساسي)', fxApprox: 'حوالي', fxMsg: 'ما يعادل تقريبًا {v} {c}',
   },
@@ -135,7 +135,7 @@ const ar = {
       ['أضف فريقك وابدأ', 'أضف موظفيك وفروعك وجداول الدوام. بعد التجربة اختر الشهري أو السنوي.'],
     ],
   },
-  faqH2: 'أسئلة تتكرر علينا.', faqMore: 'جميع الأسئلة الشائعة', faqHome: [1, 3, 7, 8, 9, 11],
+  faqH2: 'أسئلة تتكرر علينا.', faqMore: 'جميع الأسئلة الشائعة', faqHome: [1, 3, 4, 8, 9, 12],
   ctaBand: { h2: 'جاهز تنظّم موظفيك وفروعك؟', lead: 'ابدأ تجربتك المجانية لمدة 60 يومًا اليوم، أو اطلب عرضًا تجريبيًا ونريك النظام خطوة بخطوة.' },
   featuresPage: {
     h1: 'مزايا تحلّ مشاكل يومية حقيقية.', lead: 'كل ما في هذه الصفحة متوفر الآن في TADARO، مع توضيح ما يتوفر على لوحة الويب وما يتوفر في تطبيق الآيفون.',
@@ -175,8 +175,8 @@ const ar = {
   pricingPage: { h1: 'اختر الباقة حسب حجم فريقك.', lead: 'كل الباقات تشمل جميع المزايا والمنصات. ابدأ بتجربة مجانية لمدة 60 يومًا، ثم اختر الاشتراك الشهري أو السنوي.', faqH2: 'أسئلة عن الأسعار والتجربة.' },
   faqPage: { h1: 'الأسئلة الشائعة.', lead: 'إجابات مباشرة عن TADARO. لم تجد ما تبحث عنه؟ راسلنا على واتساب.' },
   contactPage: {
-    h1: 'تحدّث مع فريق TADARO.', lead: 'واتساب هو أسرع طريقة للتواصل معنا: لبدء التجربة، أو حجز عرض تجريبي، أو اختيار الباقة المناسبة.',
-    waP: 'القناة الرئيسية للمبيعات والاستفسارات.', phone: 'اتصال مباشر', phoneP: 'للتحدث مع الفريق مباشرة.', email: 'البريد الإلكتروني', emailP: 'للمراسلات الرسمية وطلبات العروض.', emailFallback: 'متوفر في صفحة الدعم', mailSubject: 'استفسار عن TADARO',
+    h1: 'تحدّث مع فريق TADARO.', lead: 'فريق التواصل والدعم الفني متاح 24/7. واتساب هو أسرع طريقة للوصول إلينا: لبدء التجربة، أو حجز عرض تجريبي، أو اختيار الباقة، أو طلب الدعم.',
+    waP: 'متاح 24/7 للمبيعات والاستفسارات والدعم الفني.', phone: 'اتصال مباشر', phoneP: 'للتحدث مع الفريق مباشرة، على مدار الساعة.', email: 'البريد الإلكتروني', emailP: 'للمراسلات الرسمية وطلبات العروض.', emailFallback: 'متوفر في صفحة الدعم', mailSubject: 'استفسار عن TADARO',
     intentsEyebrow: 'رسائل جاهزة', intentsH2: 'اختر ما تحتاجه، ونجهّز لك الرسالة.', intentsLead: 'كل زر يفتح واتساب برسالة مكتوبة مسبقًا، يمكنك تعديلها قبل الإرسال.',
     intents: [
       ['trial', 'clock', 'بدء التجربة المجانية', '60 يومًا بدون بطاقة بنكية'],
@@ -187,10 +187,10 @@ const ar = {
     existing: 'عميل حالي؟ سجّل الدخول من <a href="https://hr.sdesigner.store" target="_blank" rel="noopener">hr.sdesigner.store</a>، أو راجع <a href="/support/#ar">صفحة الدعم</a> لإجابات عن تسجيل الدخول والحضور والإشعارات.',
   },
   region: {
-    eyebrow: 'في الدول العربية', h2: 'منصة تعمل 24/7، ووكيل قريب منك.',
-    lead: 'TADARO منصة سحابية تعمل على مدار الساعة، فتستخدمها شركتك وفروعها من أي دولة عربية. وفي عدد من الدول لدينا وكلاء محليون يساعدونك في البدء وتجهيز الحساب.',
-    items: ['المنصة متاحة 24/7 من المتصفح في أي دولة', 'سعر تقريبي بعملة بلدك في صفحة الأسعار', 'تواصل بالعربية عبر واتساب والهاتف'],
-    nowTitle: 'فريقنا ووكلاؤنا الآن في', soonTitle: 'قريبًا', agentCta: 'تواصل مع وكيل دولتك',
+    eyebrow: 'من الكويت إلى الدول العربية', h2: 'صُمّم للكويت أولًا، ومعك دعم 24/7 أينما كنت.',
+    lead: 'TADARO مبني لسوق العمل في الكويت: الإقامات والبطاقة المدنية وإذن العمل والفروع والشفتات. ويخدم أيضًا الشركات في الخليج والدول العربية، مع فريق تواصل ودعم فني متاح على مدار الساعة، ووكلاء محليين في عدد من الدول.',
+    items: ['دعم فني وتواصل 24/7 عبر واتساب والهاتف', 'الأسعار بالدينار الكويتي، مع تحويل تقريبي لعملة بلدك', 'منصة سحابية تعمل من أي دولة، بدون أجهزة أو خوادم'],
+    badge: 'دعم 24/7', hq: 'المقر', nowTitle: 'فريقنا ووكلاؤنا الآن في', soonTitle: 'قريبًا', agentCta: 'تواصل مع وكيل دولتك',
   },
   countries: { KW: 'الكويت', SA: 'السعودية', AE: 'الإمارات', QA: 'قطر', BH: 'البحرين', OM: 'عُمان', IQ: 'العراق', EG: 'مصر', JO: 'الأردن', SY: 'سوريا', other: 'دولة أخرى' },
   fxNames: { KWD: 'الدينار الكويتي', SAR: 'الريال السعودي', AED: 'الدرهم الإماراتي', QAR: 'الريال القطري', BHD: 'الدينار البحريني', OMR: 'الريال العُماني', IQD: 'الدينار العراقي', EGP: 'الجنيه المصري', JOD: 'الدينار الأردني', USD: 'الدولار الأمريكي' },
@@ -214,7 +214,7 @@ const ar = {
 
 const en = {
   meta: {
-    home: { title: 'TADARO | HR & Attendance Software for Kuwait and the GCC', desc: 'Cloud HR for Kuwait, the GCC and the Arab world. TADARO brings location-verified attendance, work schedules, leave requests and approvals, and document expiry tracking into one HR platform. Try it free for 60 days.' },
+    home: { title: 'TADARO | HR & Attendance Software for Companies in Kuwait', desc: 'HR and attendance software built for Kuwait: GPS attendance, shifts, leave approvals and residency expiry alerts. 24/7 support and a 60-day free trial.' },
     features: { title: 'Features | Employee Management, GPS Attendance & Approvals — TADARO', desc: 'Employee records, GPS-verified attendance, shift schedules, leave and permission approvals, document expiry tracking, bonuses and penalties, and role-based access.' },
     platforms: { title: 'Download TADARO | iPhone Attendance App, Web, Windows & macOS', desc: 'Use TADARO in your browser, install it on Windows and macOS, or get the iPhone app on the App Store. Android is coming soon. Every platform is included in one subscription.' },
     pricing: { title: 'Pricing | HR & Attendance Software Plans in KWD — TADARO', desc: 'TADARO plans start at 12 KWD a month. Monthly or yearly billing (two months free on yearly), no setup fees, and a 60-day free trial with no card required.' },
@@ -237,7 +237,7 @@ const en = {
   },
   waFloat: 'Chat with us on WhatsApp', waShort: 'WhatsApp',
   footer: {
-    about: 'A cloud HR and attendance platform for companies in Kuwait, the Gulf and the Arab world.',
+    about: 'A cloud HR and attendance platform built for companies in Kuwait, serving the Gulf and the Arab world. 24/7 support.',
     product: 'Product', help: 'Help', contact: 'Contact', support: 'Support', privacy: 'Privacy Policy', kwd: 'Prices in KWD, with approximate conversion to Arab currencies', trial: 'Request a free trial',
   },
   alt: {
@@ -255,8 +255,8 @@ const en = {
   hero: {
     pillTag: '60 days', pill: 'Full free trial — no card required',
     h1: 'Your people, branches and attendance. <em>One place.</em>',
-    lead: 'TADARO brings location-verified attendance, work schedules, leave requests and approvals, and document expiry tracking together — on the web, your computer and iPhone.',
-    meta: ['No setup fees', 'No commitment', 'Web, Windows, macOS &amp; iOS'],
+    lead: 'TADARO brings location-verified attendance, work schedules, leave requests and approvals, and residency and document expiry tracking together for companies in Kuwait — on the web, your computer and iPhone.',
+    meta: ['No setup fees', '24/7 support', 'Web, Windows, macOS &amp; iOS'],
   },
   value: {
     eyebrow: 'Why TADARO', h2: 'Less paperwork. Fewer scattered messages. A clearer view of every branch.',
@@ -330,7 +330,7 @@ const en = {
     planMsg: (n, mode, p) => `Hello, I would like to start the 60-day free trial of TADARO. I'm interested in the ${n} plan (${mode === 'yearly' ? 'yearly' : 'monthly'}: ${p} KWD).`,
     custom: 'Custom pricing', customNote: 'Based on employees and branches', over100: 'More than 100 employees', asNeeded: 'Branches as needed', quote: 'Get a quote',
     inclTitle: 'Included in every plan', inclLead: 'No features are held back on any plan. Choose by team size only.',
-    inclItems: ['60-day free trial', 'No setup fees', 'Web, Windows, macOS and iOS', 'Android app when it launches', 'Every current platform feature', 'Help on WhatsApp and by phone'],
+    inclItems: ['60-day free trial', 'No setup fees', 'Web, Windows, macOS and iOS', 'Android app when it launches', 'Every current platform feature', '24/7 support and customer service'],
     fine: 'Base prices are in Kuwaiti dinars (KWD). Prices in other currencies are approximate, for guidance only, and may vary with exchange rates. There is no lifetime plan; subscriptions are monthly or yearly.',
     fxLabel: 'Show prices in', fxBase: 'Kuwaiti dinar (base)', fxApprox: 'About', fxMsg: 'approx. {v} {c}',
   },
@@ -346,7 +346,7 @@ const en = {
       ['Add your team and go', 'Add employees, branches and schedules. After the trial, pick monthly or yearly.'],
     ],
   },
-  faqH2: 'Questions we hear often.', faqMore: 'See all FAQs', faqHome: [1, 3, 7, 8, 9, 11],
+  faqH2: 'Questions we hear often.', faqMore: 'See all FAQs', faqHome: [1, 3, 4, 8, 9, 12],
   ctaBand: { h2: 'Ready to get your team and branches organised?', lead: 'Start your 60-day free trial today, or book a demo and we will walk you through it.' },
   featuresPage: {
     h1: 'Features that solve real, daily problems.', lead: 'Everything on this page is available in TADARO today — with a clear note on what runs in the web dashboard and what runs in the iPhone app.',
@@ -386,8 +386,8 @@ const en = {
   pricingPage: { h1: 'Pick a plan that fits your team.', lead: 'Every plan includes every feature and platform. Start with a 60-day free trial, then choose monthly or yearly billing.', faqH2: 'Pricing and trial questions.' },
   faqPage: { h1: 'Frequently asked questions.', lead: 'Straight answers about TADARO. Can’t find what you need? Message us on WhatsApp.' },
   contactPage: {
-    h1: 'Talk to the TADARO team.', lead: 'WhatsApp is the fastest way to reach us — to start a trial, book a demo or find the right plan.',
-    waP: 'Our main channel for sales and questions.', phone: 'Call us', phoneP: 'Speak with the team directly.', email: 'Email', emailP: 'For formal correspondence and quotes.', emailFallback: 'Listed on the support page', mailSubject: 'TADARO enquiry',
+    h1: 'Talk to the TADARO team.', lead: 'Our customer service and technical support team is available 24/7. WhatsApp is the fastest way to reach us — to start a trial, book a demo, find the right plan or get support.',
+    waP: 'Available 24/7 for sales, questions and technical support.', phone: 'Call us', phoneP: 'Speak with the team directly, around the clock.', email: 'Email', emailP: 'For formal correspondence and quotes.', emailFallback: 'Listed on the support page', mailSubject: 'TADARO enquiry',
     intentsEyebrow: 'Ready-made messages', intentsH2: 'Pick what you need — we’ll draft the message.', intentsLead: 'Each button opens WhatsApp with a pre-written message you can edit before sending.',
     intents: [
       ['trial', 'clock', 'Start the free trial', '60 days, no card required'],
@@ -398,10 +398,10 @@ const en = {
     existing: 'Already a customer? Log in at <a href="https://hr.sdesigner.store" target="_blank" rel="noopener">hr.sdesigner.store</a>, or visit the <a href="/support/#en">support page</a> for help with sign-in, attendance and notifications.',
   },
   region: {
-    eyebrow: 'Across the Arab world', h2: 'Running 24/7, with an agent near you.',
-    lead: 'TADARO is a cloud platform that runs around the clock, so your company and its branches can use it from any Arab country. In several countries, local agents help you get started and set up your account.',
-    items: ['Available 24/7 in the browser, in any country', 'Approximate prices in your currency on the pricing page', 'Help in Arabic and English on WhatsApp and by phone'],
-    nowTitle: 'Our team and agents are on the ground in', soonTitle: 'Coming soon', agentCta: 'Talk to your local agent',
+    eyebrow: 'From Kuwait to the Arab world', h2: 'Built for Kuwait first, with 24/7 support.',
+    lead: 'TADARO is built around how companies in Kuwait work: residency, Civil ID and work permits, branches and shifts. It also serves companies across the Gulf and the Arab world, with customer service and technical support available around the clock and local agents in several countries.',
+    items: ['24/7 support and customer service on WhatsApp and by phone', 'Prices in Kuwaiti dinars, with an approximate conversion to your currency', 'Cloud platform that works from any country — no devices or servers'],
+    badge: '24/7 support', hq: 'HQ', nowTitle: 'Our team and agents are on the ground in', soonTitle: 'Coming soon', agentCta: 'Talk to your local agent',
   },
   countries: { KW: 'Kuwait', SA: 'Saudi Arabia', AE: 'UAE', QA: 'Qatar', BH: 'Bahrain', OM: 'Oman', IQ: 'Iraq', EG: 'Egypt', JO: 'Jordan', SY: 'Syria', other: 'Other country' },
   fxNames: { KWD: 'Kuwaiti dinar', SAR: 'Saudi riyal', AED: 'UAE dirham', QAR: 'Qatari riyal', BHD: 'Bahraini dinar', OMR: 'Omani rial', IQD: 'Iraqi dinar', EGP: 'Egyptian pound', JOD: 'Jordanian dinar', USD: 'US dollar' },
@@ -431,6 +431,7 @@ export const FAQ = {
       ['ما هو TADARO؟', 'TADARO منصة لإدارة الموارد البشرية والحضور للشركات: ملفات الموظفين، والحضور والانصراف بالتحقق من الموقع، وجداول الدوام، والإجازات والطلبات والموافقات، والمستندات وتنبيهات انتهائها، والمكافآت والجزاءات، مع صلاحيات حسب دور كل مستخدم.'],
       ['كيف تعمل التجربة المجانية؟', 'تحصل على 60 يومًا مجانًا بكامل المزايا، بدون رسوم تأسيس وبدون بطاقة بنكية وبدون التزام بالاشتراك. بعد انتهاء التجربة تختار الاشتراك الشهري أو السنوي. لبدء التجربة تواصل معنا عبر واتساب.'],
       ['كيف أبدأ؟', 'املأ <a href="/trial/">طلب التجربة المجانية</a> أو راسلنا عبر واتساب، واذكر اسم شركتك وعدد موظفيك وفروعك. نتواصل معك ونجهّز حساب شركتك وتبدأ التجربة، ثم تضيف موظفيك وفروعك.'],
+      ['هل الدعم الفني متاح 24/7؟', 'نعم. فريق التواصل والدعم الفني متاح على مدار الساعة طوال أيام الأسبوع عبر واتساب والهاتف، للعملاء الحاليين والجدد.'],
     ] },
     { id: 'pricing', title: 'الأسعار والاشتراك', items: [
       ['هل تختلف المزايا بين الباقات؟', 'لا. جميع الباقات تشمل جميع المزايا والمنصات، والفرق فقط في الحد الأقصى لعدد الموظفين والفروع: STARTER حتى 20 موظفًا وفرع واحد، وBUSINESS حتى 50 موظفًا و3 فروع، وPRO حتى 100 موظف و10 فروع، وENTERPRISE لأكثر من 100 موظف.'],
@@ -463,6 +464,7 @@ export const FAQ = {
       ['What is TADARO?', 'TADARO is an HR and attendance platform for companies: employee records, location-verified attendance, work schedules, leave and other requests with approvals, documents with expiry alerts, and bonuses and penalties — with access based on each user’s role.'],
       ['How does the free trial work?', 'You get 60 days free with every feature — no setup fees, no credit card and no commitment to subscribe. When the trial ends, you choose monthly or yearly billing. To start, message us on WhatsApp.'],
       ['How do we get started?', 'Fill in the <a href="/en/trial/">free trial request</a> or message us on WhatsApp with your company name, number of employees and branches. We contact you, set up your company account and your trial begins; then you add your employees and branches.'],
+      ['Is support available 24/7?', 'Yes. Our customer service and technical support team is available around the clock, seven days a week, on WhatsApp and by phone — for new and existing customers.'],
     ] },
     { id: 'pricing', title: 'Pricing &amp; billing', items: [
       ['Do features differ between plans?', 'No. Every plan includes every feature and platform. Plans differ only by the maximum number of employees and branches: STARTER up to 20 employees and 1 branch, BUSINESS up to 50 employees and 3 branches, PRO up to 100 employees and 10 branches, and ENTERPRISE for more than 100 employees.'],

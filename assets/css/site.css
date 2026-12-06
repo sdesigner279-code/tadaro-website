@@ -452,9 +452,10 @@ html[dir="rtl"] .fx-bar select{background-position:left 12px center;padding:8px 
 
 /* Regional presence */
 .region{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.region .cta-row{margin-top:28px}
+.region .cta-row{margin-top:28px;justify-content:flex-start}
 .region-card{position:relative;padding:32px}
-.region-card h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 14px}
+.region-card h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 14px;padding-inline-end:150px}
+.region-card h3~h3{padding-inline-end:0}
 .region-card h3+ul{margin-bottom:26px}
 .region-card ul:last-child{margin-bottom:0}
 .badge-247{position:absolute;top:24px;inset-inline-end:24px;display:inline-flex;align-items:center;gap:6px;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:6px 12px;font-size:14px}
@@ -498,4 +499,7 @@ html[dir="rtl"] .field input[dir="ltr"]{text-align:right}
 .trial-side .steps-list b{color:var(--ink)}
 .trial-side .steps-list span{color:var(--muted);font-size:15.5px}
 .trial-direct{padding:22px;margin-bottom:20px}
-.trial-direct .cta-row{margin-top:12px;gap:8px}
+.trial-direct .cta-row{margin-top:12px;gap:8px;justify-content:flex-start}
+.countries li.hq{background:var(--ink);border-color:var(--ink);color:#fff}
+.countries li.hq::before{background:#7FD3A5}
+.countries li.hq small{font-size:12px;font-weight:500;color:#BDB7B2}

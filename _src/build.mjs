@@ -21,7 +21,7 @@ export const CFG = {
   wa: '96551451451',
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
-  version: '2',
+  version: '3',
   // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
   // Update by hand from time to time; no live rate service is used.
   fx: { SAR: 12.2, AED: 11.95, QAR: 11.85, BHD: 1.225, OMR: 1.25, IQD: 4250, EGP: 163, JOD: 2.3, USD: 3.25 },
@@ -184,7 +184,8 @@ ${noindex ? '' : jsonld(lang, page)}
 
 function jsonld(lang, page) {
   const t = T[lang];
-  const contact = { '@type': 'ContactPoint', contactType: 'sales', telephone: CFG.phone, areaServed: CFG.countries.filter((c) => c[3] === 'now').map((c) => c[0]), availableLanguage: ['ar', 'en'] };
+  const allWeek = { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' };
+  const contact = { '@type': 'ContactPoint', contactType: 'customer support', hoursAvailable: allWeek, telephone: CFG.phone, areaServed: CFG.countries.filter((c) => c[3] === 'now').map((c) => c[0]), availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
   const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', url: `${CFG.site}/`, logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
   if (CFG.email) org.email = CFG.email;
@@ -335,11 +336,11 @@ ${platformCards(lang)}
 
 function region(lang, bg = false) {
   const t = T[lang], r = t.region;
-  const chip = ([c]) => `<li>${t.countries[c]}</li>`;
+  const chip = ([c]) => (c === 'KW' ? `<li class="hq">${t.countries[c]}<small>${r.hq}</small></li>` : `<li>${t.countries[c]}</li>`);
   return `<section class="section" id="region"${bg ? ' style="background:var(--bg2)"' : ''}><div class="wrap"><div class="region">
 <div class="reveal"><p class="eyebrow">${r.eyebrow}</p><h2 class="h2">${r.h2}</h2><p class="lead" style="margin-top:16px">${r.lead}</p>${ticks(r.items)}
 <div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.agent)}" ${ext}>${LOGO.whatsapp}${r.agentCta}</a></div></div>
-<div class="card region-card reveal"><span class="badge-247">${I.clock}<b class="ltr">24/7</b></span>
+<div class="card region-card reveal"><span class="badge-247">${I.clock}<b>${r.badge}</b></span>
 <h3>${r.nowTitle}</h3><ul class="countries">${CFG.countries.filter((c) => c[3] === 'now').map(chip).join('')}</ul>
 <h3>${r.soonTitle}</h3><ul class="countries soon">${CFG.countries.filter((c) => c[3] === 'soon').map(chip).join('')}</ul></div>
 </div></div></section>`;
