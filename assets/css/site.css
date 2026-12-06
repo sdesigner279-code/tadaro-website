@@ -210,7 +210,7 @@ html[lang="ar"] .hero h1{font-size:clamp(34px,5.4vw,66px);line-height:1.3;letter
 .chip svg{width:13px;height:13px}
 .dark .chip{background:#262626;border-color:#333;color:#E5E1DD}
 @media (max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.bento .card,.bento .card.wide{grid-column:span 1}}
-@media (max-width:620px){.bento{grid-template-columns:1fr}}
+@media (max-width:620px){.bento{grid-template-columns:1fr;gap:10px}.bento .card{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start;padding:18px}.bento .card .ico{grid-row:span 2;width:40px;height:40px;margin:0}.bento .card h3{font-size:17px;margin:0}.bento .card p{font-size:15px;margin-top:4px}.bento .card .chips{display:none}}
 
 /* Showcase */
 .tabs{display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;margin:0 auto 32px;overflow-x:auto;scrollbar-width:none}
@@ -364,6 +364,8 @@ html[lang="ar"] .faq-group h2{font-size:24px}
 .contact-card.wa .ico{background:#0E7A3B;border-color:#0E7A3B}
 .contact-card b{font-size:19px}
 .contact-card .val{font-size:16px;color:var(--ink2);font-weight:500;direction:ltr;unicode-bidi:isolate;text-align:start;overflow-wrap:anywhere}
+html[dir="rtl"] .contact-card .val{text-align:right}
+@media (max-width:620px){.contact-card{padding:20px}.contact-card .ico{margin-bottom:10px}}
 .contact-card:hover{border-color:var(--ink)}
 .intents{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .intent{display:flex;align-items:center;gap:16px;text-decoration:none;padding:20px 22px}
@@ -451,21 +453,7 @@ html[dir="rtl"] .fx-bar select{background-position:left 12px center;padding:8px 
 .price.featured .fx small{color:#BDB7B2}
 
 /* Regional presence */
-.region{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.region .cta-row{margin-top:28px;justify-content:flex-start}
-.region-card{position:relative;padding:32px}
-.region-card h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 14px;padding-inline-end:150px}
-.region-card h3~h3{padding-inline-end:0}
-.region-card h3+ul{margin-bottom:26px}
-.region-card ul:last-child{margin-bottom:0}
-.badge-247{position:absolute;top:24px;inset-inline-end:24px;display:inline-flex;align-items:center;gap:6px;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:6px 12px;font-size:14px}
-.badge-247 svg{width:16px;height:16px}
-.countries{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.countries li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600}
-.countries li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.countries.soon li{background:transparent;border-style:dashed;border-color:var(--line2);color:var(--muted)}
-.countries.soon li::before{background:var(--subtle)}
-@media (max-width:900px){.region{grid-template-columns:1fr}}
+@media (max-width:900px){}
 
 /* Trial request form */
 .trial-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
@@ -500,8 +488,5 @@ html[dir="rtl"] .field input[dir="ltr"]{text-align:right}
 .trial-side .steps-list span{color:var(--muted);font-size:15.5px}
 .trial-direct{padding:22px;margin-bottom:20px}
 .trial-direct .cta-row{margin-top:12px;gap:8px;justify-content:flex-start}
-.countries li.hq{background:var(--ink);border-color:var(--ink);color:#fff}
-.countries li.hq::before{background:#7FD3A5}
-.countries li.hq small{font-size:12px;font-weight:500;color:#BDB7B2}
 .form-go{margin-top:12px}
 .form-go[hidden]{display:none}

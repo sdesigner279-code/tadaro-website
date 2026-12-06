@@ -17,18 +17,18 @@ export const CFG = {
   // Set the Google Play URL here when the Android app is published; the site switches from "Coming soon" automatically.
   android: '',
   phone: '+96551451451',
-  phoneDisplay: '+965 5145 1451',
+  phoneDisplay: '+965\u00a051451451',
   wa: '96551451451',
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
-  version: '3',
+  version: '4',
   // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
   // Update by hand from time to time; no live rate service is used.
   fx: { SAR: 12.2, AED: 11.95, QAR: 11.85, BHD: 1.225, OMR: 1.25, IQD: 4250, EGP: 163, JOD: 2.3, USD: 3.25 },
-  // Countries shown in the regional section and the trial form: [code, dial code, currency, status]
-  // status: 'now' = team or agent on the ground, 'soon' = agent coming soon.
-  countries: [['KW', '965', 'KWD', 'now'], ['SA', '966', 'SAR', 'now'], ['AE', '971', 'AED', 'now'], ['QA', '974', 'QAR', 'now'], ['BH', '973', 'BHD', 'now'], ['OM', '968', 'OMR', 'now'],
-    ['IQ', '964', 'IQD', 'now'], ['EG', '20', 'EGP', 'now'], ['JO', '962', 'JOD', 'soon'], ['SY', '963', 'USD', 'soon']],
+  // Countries offered in the trial form: [code, dial code, currency]. The structured data's areaServed lists the core market (Kuwait and the GCC).
+  countries: [['KW', '965', 'KWD'], ['SA', '966', 'SAR'], ['AE', '971', 'AED'], ['QA', '974', 'QAR'], ['BH', '973', 'BHD'], ['OM', '968', 'OMR'],
+    ['IQ', '964', 'IQD'], ['EG', '20', 'EGP'], ['JO', '962', 'JOD'], ['SY', '963', 'USD']],
+  areaServed: ['KW', 'SA', 'AE', 'QA', 'BH', 'OM'],
 };
 
 /* ---------- Icons (stroke, 24px grid) ---------- */
@@ -184,8 +184,7 @@ ${noindex ? '' : jsonld(lang, page)}
 
 function jsonld(lang, page) {
   const t = T[lang];
-  const allWeek = { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' };
-  const contact = { '@type': 'ContactPoint', contactType: 'customer support', hoursAvailable: allWeek, telephone: CFG.phone, areaServed: CFG.countries.filter((c) => c[3] === 'now').map((c) => c[0]), availableLanguage: ['ar', 'en'] };
+  const contact = { '@type': 'ContactPoint', contactType: 'customer support', telephone: CFG.phone, areaServed: CFG.areaServed, availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
   const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', url: `${CFG.site}/`, logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
   if (CFG.email) org.email = CFG.email;
@@ -266,14 +265,6 @@ function hero(lang) {
 </div></section>`;
 }
 
-function value(lang) {
-  const v = T[lang].value;
-  return `<section class="section value"><div class="wrap">
-<div class="head reveal"><p class="eyebrow">${v.eyebrow}</p><h2 class="h2">${v.h2}</h2><p class="lead">${v.lead}</p></div>
-<div class="grid-4">${v.items.map(([ic, b, h, p]) => `<article class="card reveal"><div class="ico">${I[ic]}</div><span class="before">${b}</span><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
-</div></section>`;
-}
-
 function chipsFor(lang, where) {
   const c = T[lang].chips;
   return `<div class="chips">${where.includes('w') ? `<span class="chip">${I.monitor}${c.web}</span>` : ''}${where.includes('m') ? `<span class="chip">${I.smartphone}${c.mobile}</span>` : ''}</div>`;
@@ -281,7 +272,7 @@ function chipsFor(lang, where) {
 
 function bento(lang) {
   const b = T[lang].bento;
-  return `<section class="section" id="features" style="padding-top:0"><div class="wrap">
+  return `<section class="section" id="features"><div class="wrap">
 <div class="head reveal"><p class="eyebrow">${b.eyebrow}</p><h2 class="h2">${b.h2}</h2><p class="lead">${b.lead}</p></div>
 <div class="bento">${b.items.map(([ic, h, p, where, cls]) => `<article class="card reveal ${cls || ''}"><div class="ico">${I[ic]}</div><h3>${h}</h3><p>${p}</p>${chipsFor(lang, where)}</article>`).join('')}</div>
 <p style="margin-top:32px"><a class="link" href="${url(lang, 'features')}">${b.more}${I.arrow}</a></p>
@@ -300,15 +291,6 @@ function showcase(lang) {
 <div class="head center reveal"><p class="eyebrow">${sc.eyebrow}</p><h2 class="h2">${sc.h2}</h2><p class="lead">${sc.lead}</p></div>
 <div class="tabs" role="tablist" aria-label="${esc(sc.tablist)}">${sc.tabs.map(([k, label], i) => `<button class="tab" type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${label}</button>`).join('')}</div>
 ${sc.tabs.map(([k, , h, p, items], i) => `<div class="panel" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}"${i ? ' hidden' : ''}><div class="txt"><h3>${h}</h3><p>${p}</p>${ticks(items)}</div><div class="vis">${vis[k]()}</div></div>`).join('\n')}
-<p class="note">${sc.note}</p>
-</div></section>`;
-}
-
-function industries(lang) {
-  const x = T[lang].industries;
-  return `<section class="section"><div class="wrap">
-<div class="head reveal"><p class="eyebrow">${x.eyebrow}</p><h2 class="h2">${x.h2}</h2><p class="lead">${x.lead}</p></div>
-<div class="ind">${x.items.map(([ic, h, li]) => `<article class="card reveal"><h3><span class="ico">${I[ic]}</span>${h}</h3><ul>${li.map((l) => `<li>${l}</li>`).join('')}</ul></article>`).join('')}</div>
 </div></section>`;
 }
 
@@ -332,18 +314,6 @@ function platformsSection(lang) {
 ${platformCards(lang)}
 <p style="text-align:center;margin-top:24px"><a class="link" href="${url(lang, 'platforms')}">${p.more}${I.arrow}</a></p>
 </div></section>`;
-}
-
-function region(lang, bg = false) {
-  const t = T[lang], r = t.region;
-  const chip = ([c]) => `<li>${t.countries[c]}</li>`;
-  return `<section class="section" id="region"${bg ? ' style="background:var(--bg2)"' : ''}><div class="wrap"><div class="region">
-<div class="reveal"><p class="eyebrow">${r.eyebrow}</p><h2 class="h2">${r.h2}</h2><p class="lead" style="margin-top:16px">${r.lead}</p>${ticks(r.items)}
-<div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.agent)}" ${ext}>${LOGO.whatsapp}${r.agentCta}</a></div></div>
-<div class="card region-card reveal"><span class="badge-247">${I.clock}<b>${r.badge}</b></span>
-<h3>${r.nowTitle}</h3><ul class="countries">${CFG.countries.filter((c) => c[3] === 'now').map(chip).join('')}</ul>
-<h3>${r.soonTitle}</h3><ul class="countries soon">${CFG.countries.filter((c) => c[3] === 'soon').map(chip).join('')}</ul></div>
-</div></div></section>`;
 }
 
 function pricing(lang, full = false) {
@@ -415,15 +385,10 @@ ${faqList(t.faqHome.map((i) => all[i]))}
 </div></section>`;
 }
 
-function ctaBand(lang) {
-  const t = T[lang], c = t.ctaBand;
-  return `<section class="cta-band"><div class="wrap reveal"><h2 class="h2">${c.h2}</h2><p class="lead">${c.lead}</p>
-<div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div></div></section>`;
-}
-
 /* ---------- Pages ---------- */
 const build = {
-  home: (lang) => [hero(lang), value(lang), bento(lang), showcase(lang), industries(lang), platformsSection(lang), region(lang), pricingSection(lang), offer(lang), steps(lang), faqSection(lang), ctaBand(lang)].join('\n'),
+  // Short homepage: product first (real app screens near the top), then features, platforms, pricing, steps, FAQ and one closing offer.
+  home: (lang) => [hero(lang), showcase(lang), bento(lang), platformsSection(lang), pricingSection(lang), steps(lang), faqSection(lang), offer(lang)].join('\n'),
 
   features: (lang) => {
     const t = T[lang], fp = t.featuresPage;
@@ -442,7 +407,7 @@ const build = {
     return [pageHero(lang, 'features', fp.h1, fp.lead),
       `<section style="padding-bottom:40px"><div class="wrap">${rows}</div></section>`,
       `<section class="section" style="background:var(--bg2)"><div class="wrap"><div class="head reveal"><p class="eyebrow">${fp.matrixEyebrow}</p><h2 class="h2">${fp.matrixTitle}</h2><p class="lead">${fp.matrixLead}</p></div>${matrix}<p class="fine" style="text-align:start">${fp.matrixNote}</p></div></section>`,
-      offer(lang), ctaBand(lang)].join('\n');
+      offer(lang)].join('\n');
   },
 
   platforms: (lang) => {
@@ -463,16 +428,15 @@ const build = {
     const t = T[lang], pp = t.pricingPage;
     return [pageHero(lang, 'pricing', pp.h1, pp.lead),
       `<section class="section-tight" style="padding-top:24px"><div class="wrap">${pricing(lang, true)}</div></section>`,
-      offer(lang),
       `<section class="section"><div class="wrap"><div class="head center reveal"><h2 class="h2">${pp.faqH2}</h2></div>${faqList(FAQ[lang].find((g) => g.id === 'pricing').items)}<p style="text-align:center;margin-top:32px"><a class="link" href="${url(lang, 'faq')}">${t.faqMore}${I.arrow}</a></p></div></section>`,
-      ctaBand(lang)].join('\n');
+      offer(lang)].join('\n');
   },
 
   faq: (lang) => {
     const t = T[lang];
     return [pageHero(lang, 'faq', t.faqPage.h1, t.faqPage.lead),
       `<section class="section-tight"><div class="wrap">${FAQ[lang].map((g) => `<div class="faq faq-group" id="${g.id}"><h2>${g.title}</h2>${faqItems(g.items)}</div>`).join('')}</div></section>`,
-      ctaBand(lang)].join('\n');
+      offer(lang)].join('\n');
   },
 
   contact: (lang) => {
@@ -489,7 +453,7 @@ ${emailCard}</div>`;
       `<section class="section-tight" style="padding-top:24px"><div class="wrap">${cards}</div></section>`,
       `<section class="section" style="background:var(--bg2)"><div class="wrap"><div class="head reveal"><p class="eyebrow">${c.intentsEyebrow}</p><h2 class="h2">${c.intentsH2}</h2><p class="lead">${c.intentsLead}</p></div>${intents}
 <div class="callout reveal">${I.info}<span>${c.existing}</span></div></div></section>`,
-      region(lang), offer(lang)].join('\n');
+      offer(lang)].join('\n');
   },
 };
 
@@ -521,7 +485,7 @@ ${field('plan', tp.plan, `<select id="f-plan" name="plan" data-label="${esc(tp.p
   const side = `<aside class="trial-side reveal"><h2>${tp.nextTitle}</h2><ol class="steps-list">${tp.next.map(([h, p]) => `<li><span><b>${h}</b><br>${p}</span></li>`).join('')}</ol>
 <div class="card trial-direct"><b>${tp.direct}</b><div class="cta-row"><a class="btn btn-ghost btn-sm" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${tp.directWa}</a><a class="btn btn-ghost btn-sm" href="tel:${CFG.phone}">${I.phone}<span class="ltr">${CFG.phoneDisplay}</span></a></div></div>
 <ul class="ticks">${t.offer.items.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul></aside>`;
-  return [pageHero(lang, 'trial', tp.h1, tp.lead), `<section class="section-tight" style="padding-top:24px"><div class="wrap trial-grid">${form}${side}</div></section>`, region(lang, true)].join('\n');
+  return [pageHero(lang, 'trial', tp.h1, tp.lead), `<section class="section-tight" style="padding-top:24px"><div class="wrap trial-grid">${form}${side}</div></section>`].join('\n');
 };
 
 /* ---------- Write ---------- */

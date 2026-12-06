@@ -36,7 +36,7 @@ The contact email is read from the environment so it is not stored in the source
 
 Currency display: prices are set in KWD. `CFG.fx` in `_src/build.mjs` holds approximate rates (units per 1 KWD) used only to show an approximate price in other currencies; update them by hand. No live rate service is used.
 
-Countries and agents: `CFG.countries` lists the countries shown in the regional section and the trial form (`now` = team or agent on the ground, `soon` = coming soon).
+Countries: `CFG.countries` lists the countries offered in the trial form (code, dial code, currency). `CFG.areaServed` is the core market listed in the structured data. The site makes no claims about local agents or round-the-clock support; add them only once confirmed.
 
 Trial form: `/trial/` builds a WhatsApp message from the visitor's details. Nothing is stored or sent by the website itself.
 
