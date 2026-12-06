@@ -12,6 +12,7 @@ Marketing site and public pages for TADARO, served by GitHub Pages at https://ta
 | `/pricing/` | `/en/pricing/` | `_src/build.mjs` |
 | `/faq/` | `/en/faq/` | `_src/build.mjs` |
 | `/contact/` | `/en/contact/` | `_src/build.mjs` |
+| `/trial/` (free trial request form, not in the main menu) | `/en/trial/` | `_src/build.mjs` |
 | `/privacy/` (AR/EN on one page) | | generated from the app's source texts — do not edit by hand |
 | `/support/` (AR/EN on one page) | | generated from the app's source texts — do not edit by hand |
 
@@ -32,6 +33,12 @@ The contact email is read from the environment so it is not stored in the source
 - Styles: `assets/css/site.css` · Script: `assets/js/site.js` (no third-party scripts or trackers)
 - Fonts are self-hosted (Inter, DM Serif Display, IBM Plex Sans Arabic — SIL Open Font License)
 - App screenshots in `assets/img/` are the published App Store screenshots (demo data only)
+
+Currency display: prices are set in KWD. `CFG.fx` in `_src/build.mjs` holds approximate rates (units per 1 KWD) used only to show an approximate price in other currencies; update them by hand. No live rate service is used.
+
+Countries and agents: `CFG.countries` lists the countries shown in the regional section and the trial form (`now` = team or agent on the ground, `soon` = coming soon).
+
+Trial form: `/trial/` builds a WhatsApp message from the visitor's details. Nothing is stored or sent by the website itself.
 
 When the Android app launches, set `CFG.android` in `_src/build.mjs` to the Google Play URL and rebuild: the "Coming soon" labels switch to a download link automatically.
 

@@ -21,7 +21,14 @@ export const CFG = {
   wa: '96551451451',
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
-  version: '1',
+  version: '2',
+  // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
+  // Update by hand from time to time; no live rate service is used.
+  fx: { SAR: 12.2, AED: 11.95, QAR: 11.85, BHD: 1.225, OMR: 1.25, IQD: 4250, EGP: 163, JOD: 2.3, USD: 3.25 },
+  // Countries shown in the regional section and the trial form: [code, dial code, currency, status]
+  // status: 'now' = team or agent on the ground, 'soon' = agent coming soon.
+  countries: [['KW', '965', 'KWD', 'now'], ['SA', '966', 'SAR', 'now'], ['AE', '971', 'AED', 'now'], ['QA', '974', 'QAR', 'now'], ['BH', '973', 'BHD', 'now'], ['OM', '968', 'OMR', 'now'],
+    ['IQ', '964', 'IQD', 'now'], ['EG', '20', 'EGP', 'now'], ['JO', '962', 'JOD', 'soon'], ['SY', '963', 'USD', 'soon']],
 };
 
 /* ---------- Icons (stroke, 24px grid) ---------- */
@@ -76,7 +83,8 @@ const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export const wa = (msg) => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
 const ext = 'target="_blank" rel="noopener"';
 const PAGES = ['home', 'features', 'platforms', 'pricing', 'faq', 'contact'];
-const slug = { home: '', features: 'features/', platforms: 'platforms/', pricing: 'pricing/', faq: 'faq/', contact: 'contact/' };
+const ALL = [...PAGES, 'trial']; // 'trial' is reached from the CTAs, not the main navigation
+const slug = { home: '', features: 'features/', platforms: 'platforms/', pricing: 'pricing/', faq: 'faq/', contact: 'contact/', trial: 'trial/' };
 export const url = (lang, page) => (lang === 'ar' ? '/' : '/en/') + slug[page];
 const abs = (lang, page) => CFG.site + url(lang, page);
 const ticks = (items) => `<ul class="ticks">${items.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul>`;
@@ -176,7 +184,7 @@ ${noindex ? '' : jsonld(lang, page)}
 
 function jsonld(lang, page) {
   const t = T[lang];
-  const contact = { '@type': 'ContactPoint', contactType: 'sales', telephone: CFG.phone, areaServed: ['KW', 'SA', 'AE', 'QA', 'BH', 'OM'], availableLanguage: ['ar', 'en'] };
+  const contact = { '@type': 'ContactPoint', contactType: 'sales', telephone: CFG.phone, areaServed: CFG.countries.filter((c) => c[3] === 'now').map((c) => c[0]), availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
   const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', url: `${CFG.site}/`, logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
   if (CFG.email) org.email = CFG.email;
@@ -207,20 +215,20 @@ function header(lang, page) {
 <div class="nav-end">
 <a class="lang-link" href="${url(other, op)}" hreflang="${other}" lang="${other}">${I.globe}${t.otherLang}</a>
 <a class="login" href="${CFG.app}" ${ext}>${t.login}</a>
-<a class="btn btn-primary btn-sm" href="${wa(t.msg.trial)}" ${ext}>${t.cta.trialShort}</a>
+<a class="btn btn-primary btn-sm" href="${url(lang, 'trial')}">${t.cta.trialShort}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(t.menu)}">${I.menu}</button>
 </div></div>
 </header>
 <div class="mobile-menu" id="mobile-menu"><nav aria-label="${esc(t.menu)}"><ul>${PAGES.map((p) => `<li><a href="${url(lang, p)}"${p === page ? ' aria-current="page"' : ''}>${t.nav[p]}${I.chevron}</a></li>`).join('')}
 <li><a href="${url(other, op)}" hreflang="${other}" lang="${other}">${t.otherLang}${I.globe}</a></li></ul></nav>
-<a class="btn btn-primary" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${t.cta.trial}</a><a class="btn btn-ghost" href="${CFG.app}" ${ext}>${t.login}</a></div>`;
+<a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}</a><a class="btn btn-ghost" href="${CFG.app}" ${ext}>${t.login}</a></div>`;
 }
 
 function footer(lang) {
   const t = T[lang], other = lang === 'ar' ? 'en' : 'ar';
   return `<footer class="site-footer"><div class="wrap"><div class="f-grid">
 <div class="f-brand"><a class="brand" href="${url(lang, 'home')}" aria-label="TADARO">${MARK}<span>TADARO</span></a><p>${t.footer.about}</p></div>
-<div><h2>${t.footer.product}</h2><ul><li><a href="${url(lang, 'features')}">${t.nav.features}</a></li><li><a href="${url(lang, 'platforms')}">${t.nav.platforms}</a></li><li><a href="${url(lang, 'pricing')}">${t.nav.pricing}</a></li><li><a href="${CFG.app}" ${ext}>${t.login}</a></li></ul></div>
+<div><h2>${t.footer.product}</h2><ul><li><a href="${url(lang, 'features')}">${t.nav.features}</a></li><li><a href="${url(lang, 'platforms')}">${t.nav.platforms}</a></li><li><a href="${url(lang, 'pricing')}">${t.nav.pricing}</a></li><li><a href="${url(lang, 'trial')}">${t.footer.trial}</a></li><li><a href="${CFG.app}" ${ext}>${t.login}</a></li></ul></div>
 <div><h2>${t.footer.help}</h2><ul><li><a href="${url(lang, 'faq')}">${t.nav.faq}</a></li><li><a href="${url(lang, 'contact')}">${t.nav.contact}</a></li><li><a href="/support/#${lang}">${t.footer.support}</a></li><li><a href="/privacy/#${lang}">${t.footer.privacy}</a></li></ul></div>
 <div><h2>${t.footer.contact}</h2><ul><li><a href="${wa(t.msg.general)}" ${ext}>WhatsApp</a></li><li><a href="tel:${CFG.phone}"><span class="ltr">${CFG.phoneDisplay}</span></a></li>${CFG.email ? `<li><a href="${mailto()}"><span class="ltr">${CFG.email}</span></a></li>` : ''}<li><a href="${url(other, 'home')}" hreflang="${other}" lang="${other}">${t.otherLang}</a></li></ul></div>
 </div><div class="f-bottom"><span class="ltr">© 2026 TADARO</span><span>${t.footer.kwd}</span></div></div>
@@ -250,7 +258,7 @@ function hero(lang) {
 <a class="offer-pill" href="${url(lang, 'pricing')}#offer"><b>${h.pillTag}</b>${h.pill}</a>
 <h1>${h.h1}</h1>
 <p class="lead">${h.lead}</p>
-<div class="cta-row"><a class="btn btn-primary" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${t.cta.trial}</a><a class="btn btn-ghost" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div>
+<div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div>
 <ul class="hero-meta">${h.meta.map((x) => `<li>${I.check}${x}</li>`).join('')}</ul>
 </div>
 <div class="hero-visual">${mock.dashboard(t.alt.dashboard)}${shot('home', t.alt.appHome, true)}</div>
@@ -325,6 +333,18 @@ ${platformCards(lang)}
 </div></section>`;
 }
 
+function region(lang, bg = false) {
+  const t = T[lang], r = t.region;
+  const chip = ([c]) => `<li>${t.countries[c]}</li>`;
+  return `<section class="section" id="region"${bg ? ' style="background:var(--bg2)"' : ''}><div class="wrap"><div class="region">
+<div class="reveal"><p class="eyebrow">${r.eyebrow}</p><h2 class="h2">${r.h2}</h2><p class="lead" style="margin-top:16px">${r.lead}</p>${ticks(r.items)}
+<div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.agent)}" ${ext}>${LOGO.whatsapp}${r.agentCta}</a></div></div>
+<div class="card region-card reveal"><span class="badge-247">${I.clock}<b class="ltr">24/7</b></span>
+<h3>${r.nowTitle}</h3><ul class="countries">${CFG.countries.filter((c) => c[3] === 'now').map(chip).join('')}</ul>
+<h3>${r.soonTitle}</h3><ul class="countries soon">${CFG.countries.filter((c) => c[3] === 'soon').map(chip).join('')}</ul></div>
+</div></div></section>`;
+}
+
 function pricing(lang, full = false) {
   const t = T[lang], pr = t.price;
   const plans = [['STARTER', 12, 120, 20, 1], ['BUSINESS', 25, 250, 50, 3], ['PRO', 45, 450, 100, 10]];
@@ -334,6 +354,7 @@ function pricing(lang, full = false) {
     return `<article class="price reveal${featured ? ' featured' : ''}">${featured ? `<span class="badge">${pr.recommended}</span>` : ''}
 <h3>${n}</h3><p class="for">${pr.for[n]}</p>
 <div class="amount"><b class="num monthly-only">${m}</b><b class="num yearly-only">${y}</b><span>${pr.cur} <span class="monthly-only">/ ${pr.perMonth}</span><span class="yearly-only">/ ${pr.perYear}</span></span></div>
+<p class="fx" data-m="${m}" data-y="${y}" hidden></p>
 <p class="per"><span class="monthly-only">${pr.orYearly(y)}</span><span class="yearly-only">${pr.twoFree}</span></p>
 <ul class="limits"><li>${I.users}${pr.upTo(emp)}</li><li>${I.building}${pr.branches(br)}</li></ul>
 <p class="incl">${pr.allIncluded}</p>
@@ -345,8 +366,11 @@ function pricing(lang, full = false) {
 <ul class="limits"><li>${I.users}${pr.over100}</li><li>${I.building}${pr.asNeeded}</li></ul>
 <p class="incl">${pr.allIncluded}</p>
 <a class="btn btn-ghost btn-block" href="${wa(t.msg.enterprise)}" ${ext}>${pr.quote}</a></article>`;
-  return `<div data-pricing>${full ? `<h2 class="sr-only">${pr.plansTitle}</h2>` : ''}
-<div class="toggle-wrap"><div class="toggle" role="group" aria-label="${esc(pr.billing)}" data-billing-toggle><button type="button" data-mode="monthly" aria-pressed="true">${pr.monthly}</button><button type="button" data-mode="yearly" aria-pressed="false">${pr.yearly}</button></div><span class="save">${pr.saveBadge}</span></div>
+  const fxData = Object.fromEntries(Object.entries(CFG.fx).map(([c, r]) => [c, [r, t.fxSym[c]]]));
+  const fxOpts = `<option value="KWD">${pr.fxBase}</option>` + Object.keys(CFG.fx).map((c) => `<option value="${c}">${t.fxNames[c]}</option>`).join('');
+  return `<div data-pricing data-fx="${esc(JSON.stringify(fxData))}" data-fx-approx="${esc(pr.fxApprox)}" data-fx-msg="${esc(pr.fxMsg)}" data-per-m="${esc(pr.perMonth)}" data-per-y="${esc(pr.perYear)}">${full ? `<h2 class="sr-only">${pr.plansTitle}</h2>` : ''}
+<div class="toggle-wrap"><div class="toggle" role="group" aria-label="${esc(pr.billing)}" data-billing-toggle><button type="button" data-mode="monthly" aria-pressed="true">${pr.monthly}</button><button type="button" data-mode="yearly" aria-pressed="false">${pr.yearly}</button></div><span class="save">${pr.saveBadge}</span>
+<label class="fx-bar js-only">${I.globe}<span>${pr.fxLabel}</span><select data-fx-select>${fxOpts}</select></label></div>
 <div class="prices">${cards}${ent}</div>
 ${full ? `<div class="included reveal"><div><h3>${pr.inclTitle}</h3><p style="color:var(--muted);margin-top:12px">${pr.inclLead}</p></div><ul>${pr.inclItems.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul></div>` : ''}
 <p class="fine">${pr.fine}</p></div>`;
@@ -364,7 +388,7 @@ function offer(lang) {
   const t = T[lang], o = t.offer;
   return `<section class="section-tight" id="offer"><div class="wrap"><div class="offer reveal">
 <div><p class="eyebrow" style="color:#BDB7B2">${o.eyebrow}</p><h2>${o.h2}</h2><p>${o.p}</p>
-<div class="cta-row"><a class="btn btn-light" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${t.cta.trial}</a><a class="btn btn-outline-light" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div></div>
+<div class="cta-row"><a class="btn btn-light" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-outline-light" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div></div>
 <ul>${o.items.map((x) => `<li>${I.check}${x}</li>`).join('')}</ul>
 </div></div></section>`;
 }
@@ -393,12 +417,12 @@ ${faqList(t.faqHome.map((i) => all[i]))}
 function ctaBand(lang) {
   const t = T[lang], c = t.ctaBand;
   return `<section class="cta-band"><div class="wrap reveal"><h2 class="h2">${c.h2}</h2><p class="lead">${c.lead}</p>
-<div class="cta-row"><a class="btn btn-primary" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${t.cta.trial}</a><a class="btn btn-ghost" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div></div></section>`;
+<div class="cta-row"><a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(t.msg.demo)}" ${ext}>${t.cta.demo}</a></div></div></section>`;
 }
 
 /* ---------- Pages ---------- */
 const build = {
-  home: (lang) => [hero(lang), value(lang), bento(lang), showcase(lang), industries(lang), platformsSection(lang), pricingSection(lang), offer(lang), steps(lang), faqSection(lang), ctaBand(lang)].join('\n'),
+  home: (lang) => [hero(lang), value(lang), bento(lang), showcase(lang), industries(lang), platformsSection(lang), region(lang), pricingSection(lang), offer(lang), steps(lang), faqSection(lang), ctaBand(lang)].join('\n'),
 
   features: (lang) => {
     const t = T[lang], fp = t.featuresPage;
@@ -464,8 +488,38 @@ ${emailCard}</div>`;
       `<section class="section-tight" style="padding-top:24px"><div class="wrap">${cards}</div></section>`,
       `<section class="section" style="background:var(--bg2)"><div class="wrap"><div class="head reveal"><p class="eyebrow">${c.intentsEyebrow}</p><h2 class="h2">${c.intentsH2}</h2><p class="lead">${c.intentsLead}</p></div>${intents}
 <div class="callout reveal">${I.info}<span>${c.existing}</span></div></div></section>`,
-      offer(lang)].join('\n');
+      region(lang), offer(lang)].join('\n');
   },
+};
+
+build.trial = (lang) => {
+  const t = T[lang], tp = t.trialPage, plans = ['STARTER', 'BUSINESS', 'PRO', 'ENTERPRISE'];
+  const opt = (x) => ` <span class="opt">(${tp.optional})</span>`;
+  const field = (id, label, input, optional = false) => `<div class="field"><label for="f-${id}">${label}${optional ? opt() : ''}</label>${input}</div>`;
+  const countries = `<option value="">${tp.choose}</option>` + CFG.countries.map(([c, dial]) => `<option value="${c}" data-dial="${dial}">${t.countries[c]}</option>`).join('') + `<option value="other">${t.countries.other}</option>`;
+  const form = `<form class="card trial-form reveal" id="trial-form" data-wa="${CFG.wa}" data-title-trial="${esc(tp.msgTitle.trial)}" data-title-demo="${esc(tp.msgTitle.demo)}">
+<h2>${tp.formTitle}</h2>
+<fieldset class="seg"><legend>${tp.type}</legend><label><input type="radio" name="type" value="trial" checked><span>${tp.typeTrial}</span></label><label><input type="radio" name="type" value="demo"><span>${tp.typeDemo}</span></label></fieldset>
+<div class="fields">
+${field('name', tp.name, `<input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" data-label="${esc(tp.name)}">`)}
+${field('company', tp.company, `<input id="f-company" name="company" type="text" autocomplete="organization" required maxlength="100" data-label="${esc(tp.company)}">`)}
+${field('country', tp.country, `<select id="f-country" name="country" required data-label="${esc(tp.country)}">${countries}</select>`)}
+${field('phone', tp.phone, `<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="7" maxlength="20" pattern="[0-9+()\\s\\-]{7,20}" dir="ltr" placeholder="+965" data-label="${esc(tp.phone)}">`)}
+${field('email', tp.email, `<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" dir="ltr" data-label="${esc(tp.email)}">`, true)}
+${field('employees', tp.employees, `<select id="f-employees" name="employees" data-label="${esc(tp.employees)}">${tp.empOpts.map((o) => `<option>${o}</option>`).join('')}</select>`)}
+${field('branches', tp.branches, `<input id="f-branches" name="branches" type="number" min="1" max="999" inputmode="numeric" dir="ltr" data-label="${esc(tp.branches)}">`, true)}
+${field('plan', tp.plan, `<select id="f-plan" name="plan" data-label="${esc(tp.plan)}"><option value="">${tp.planUnsure}</option>${plans.map((n) => `<option value="${n}">${n}</option>`).join('')}</select>`)}
+<div class="field wide"><label for="f-notes">${tp.notes}${opt()}</label><textarea id="f-notes" name="notes" rows="3" maxlength="500" placeholder="${esc(tp.notesPh)}" data-label="${esc(tp.notes)}"></textarea></div>
+</div>
+<button class="btn btn-primary btn-block" type="submit">${LOGO.whatsapp}${tp.submit}</button>
+<p class="form-note">${I.lock}<span>${tp.privacy}</span></p>
+<p class="form-sent" role="status" hidden>${I.check}<span>${tp.sent}</span></p>
+<noscript><p class="form-note">${tp.noscript} <a href="${wa(t.msg.trial)}" ${ext}>WhatsApp</a></p></noscript>
+</form>`;
+  const side = `<aside class="trial-side reveal"><h2>${tp.nextTitle}</h2><ol class="steps-list">${tp.next.map(([h, p]) => `<li><span><b>${h}</b><br>${p}</span></li>`).join('')}</ol>
+<div class="card trial-direct"><b>${tp.direct}</b><div class="cta-row"><a class="btn btn-ghost btn-sm" href="${wa(t.msg.trial)}" ${ext}>${LOGO.whatsapp}${tp.directWa}</a><a class="btn btn-ghost btn-sm" href="tel:${CFG.phone}">${I.phone}<span class="ltr">${CFG.phoneDisplay}</span></a></div></div>
+<ul class="ticks">${t.offer.items.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul></aside>`;
+  return [pageHero(lang, 'trial', tp.h1, tp.lead), `<section class="section-tight" style="padding-top:24px"><div class="wrap trial-grid">${form}${side}</div></section>`, region(lang, true)].join('\n');
 };
 
 /* ---------- Write ---------- */
@@ -475,7 +529,7 @@ function out(rel, html) {
   writeFileSync(p, html);
 }
 for (const lang of ['ar', 'en']) {
-  for (const page of PAGES) out((lang === 'ar' ? '' : 'en/') + slug[page] + 'index.html', layout(lang, page, build[page](lang)));
+  for (const page of ALL) out((lang === 'ar' ? '' : 'en/') + slug[page] + 'index.html', layout(lang, page, build[page](lang)));
 }
 
 // 404 (bilingual, not indexed)
@@ -501,11 +555,11 @@ ${footer('ar')}
   const alt = (p) => `<xhtml:link rel="alternate" hreflang="ar" href="${abs('ar', p)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs('en', p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${abs('ar', p)}"/>`;
   out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${PAGES.flatMap((p) => ['ar', 'en'].map((l) => `<url><loc>${abs(l, p)}</loc><lastmod>${CFG.updated}</lastmod>${alt(p)}</url>`)).join('\n')}
+${ALL.flatMap((p) => ['ar', 'en'].map((l) => `<url><loc>${abs(l, p)}</loc><lastmod>${CFG.updated}</lastmod>${alt(p)}</url>`)).join('\n')}
 <url><loc>${CFG.site}/privacy/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>${CFG.site}/support/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
 `);
   out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: ${CFG.site}/sitemap.xml\n`);
 }
-console.log(`Built ${PAGES.length * 2} pages + 404, sitemap.xml, robots.txt${CFG.email ? '' : ' (no TADARO_CONTACT_EMAIL set: email links omitted)'}`);
+console.log(`Built ${ALL.length * 2} pages + 404, sitemap.xml, robots.txt${CFG.email ? '' : ' (no TADARO_CONTACT_EMAIL set: email links omitted)'}`);
