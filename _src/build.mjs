@@ -7,6 +7,10 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { T, FAQ } from './content.mjs';
+import { SOL, SOL_ORDER, ABOUT } from './solutions.mjs';
+import { GUIDES_AR, GUIDES_EN } from './guides.mjs';
+const GUIDES = { ar: GUIDES_AR, en: GUIDES_EN };
+const GUIDE_ORDER = Object.keys(GUIDES_AR);
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -21,7 +25,8 @@ export const CFG = {
   wa: '96551451451',
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
-  version: '4',
+  published: '2026-12-06', // first publication date of the guides and solution pages
+  version: '5',
   // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
   // Update by hand from time to time; no live rate service is used.
   fx: { SAR: 12.2, AED: 11.95, QAR: 11.85, BHD: 1.225, OMR: 1.25, IQD: 4250, EGP: 163, JOD: 2.3, USD: 3.25 },
@@ -82,9 +87,15 @@ export const MARK = `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="
 const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const wa = (msg) => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
 const ext = 'target="_blank" rel="noopener"';
-const PAGES = ['home', 'features', 'platforms', 'pricing', 'faq', 'contact'];
-const ALL = [...PAGES, 'trial']; // 'trial' is reached from the CTAs, not the main navigation
-const slug = { home: '', features: 'features/', platforms: 'platforms/', pricing: 'pricing/', faq: 'faq/', contact: 'contact/', trial: 'trial/' };
+const PAGES = ['home', 'features', 'solutions', 'platforms', 'pricing', 'faq', 'contact'];
+const slug = { home: '', features: 'features/', platforms: 'platforms/', pricing: 'pricing/', faq: 'faq/', contact: 'contact/', trial: 'trial/', solutions: 'solutions/', guides: 'guides/', about: 'about/' };
+// Solution pages are keyed 'sol:<slug>', guide articles 'guide:<slug>'.
+for (const k of SOL_ORDER) slug['sol:' + k] = `solutions/${k}/`;
+for (const k of GUIDE_ORDER) slug['guide:' + k] = `guides/${k}/`;
+// 'trial' is reached from the CTAs; guides and about from the footer and in-page links.
+const ALL = [...PAGES, 'trial', 'guides', 'about', ...SOL_ORDER.map((k) => 'sol:' + k), ...GUIDE_ORDER.map((k) => 'guide:' + k)];
+// Parent pages shown in breadcrumbs (between Home and the page).
+const parentOf = (page) => (page.startsWith('sol:') ? ['solutions'] : page.startsWith('guide:') ? ['guides'] : []);
 export const url = (lang, page) => (lang === 'ar' ? '/' : '/en/') + slug[page];
 const abs = (lang, page) => CFG.site + url(lang, page);
 const ticks = (items) => `<ul class="ticks">${items.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul>`;
@@ -135,9 +146,32 @@ const mock = {
   },
 };
 
+/* ---------- Page metadata ---------- */
+const GUIDES_HUB = {
+  ar: { metaTitle: 'أدلة الموارد البشرية والحضور للشركات | TADARO', desc: 'أدلة عملية بالعربية لأصحاب الشركات ومديري الموارد البشرية في الكويت والخليج: اختيار نظام HR، والحضور والانصراف، والمناوبات، وإدارة الفروع، والتكلفة.', h1: 'أدلة عملية لإدارة الموارد البشرية.', lead: 'مقالات مختصرة تساعدك على تنظيم الحضور والمناوبات والإجازات والمستندات، واختيار النظام المناسب لشركتك.' },
+  en: { metaTitle: 'HR & Attendance Guides for Businesses | TADARO', desc: 'Practical guides for business owners and HR managers in Kuwait and the GCC: choosing HR software, attendance, shift scheduling, multi-branch teams and cost.', h1: 'Practical guides to running HR.', lead: 'Short, practical articles on attendance, shifts, leave and documents, and on choosing the right system for your company.' },
+};
+const GUI = {
+  ar: { published: 'تاريخ النشر', updated: 'آخر تحديث', read: (n) => `${n} دقائق قراءة`, summary: 'الخلاصة', faq: 'أسئلة شائعة', sources: 'المصادر', related: 'حلول ذات صلة', more: 'أدلة أخرى', by: 'فريق TADARO', readGuide: 'اقرأ الدليل' },
+  en: { published: 'Published', updated: 'Updated', read: (n) => `${n} min read`, summary: 'Key takeaways', faq: 'Frequently asked questions', sources: 'Sources', related: 'Related solutions', more: 'More guides', by: 'TADARO team', readGuide: 'Read the guide' },
+};
+const fmtDate = (lang, d) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z'));
+const strip = (x) => String(x).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+function meta(lang, page) {
+  const t = T[lang];
+  if (page.startsWith('sol:')) { const x = SOL[lang].pages[page.slice(4)]; return { title: x.metaTitle, desc: x.desc, name: strip(x.eyebrow) }; }
+  if (page.startsWith('guide:')) { const x = GUIDES[lang][page.slice(6)]; return { title: x.metaTitle, desc: x.desc, name: x.title }; }
+  if (page === 'solutions') return { title: SOL[lang].hub.metaTitle, desc: SOL[lang].hub.desc, name: t.nav.solutions };
+  if (page === 'guides') return { title: GUIDES_HUB[lang].metaTitle, desc: GUIDES_HUB[lang].desc, name: t.nav.guides };
+  if (page === 'about') return { title: ABOUT[lang].metaTitle, desc: ABOUT[lang].desc, name: t.nav.about };
+  const m = t.meta[page] || t.meta.home;
+  return { title: m.title, desc: m.desc, name: t.nav[page] };
+}
+const faqNode = (lang, items) => ({ '@type': 'FAQPage', inLanguage: lang, mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+
 /* ---------- Layout ---------- */
 function head(lang, page, { noindex = false, title } = {}) {
-  const t = T[lang], m = t.meta[page] || t.meta.home;
+  const t = T[lang], m = meta(lang, page);
   const ogImg = `${CFG.site}/assets/img/og-${lang}.png`;
   const ttl = title || m.title;
   const alternates = noindex ? '' : `<link rel="canonical" href="${abs(lang, page)}">
@@ -155,7 +189,7 @@ function head(lang, page, { noindex = false, title } = {}) {
 ${alternates}<meta name="robots" content="${noindex ? 'noindex' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#F5F4F2">
 <meta name="format-detection" content="telephone=no">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.startsWith('guide:') ? 'article' : 'website'}">
 <meta property="og:site_name" content="TADARO">
 <meta property="og:title" content="${esc(ttl)}">
 <meta property="og:description" content="${esc(m.desc)}">
@@ -186,7 +220,7 @@ function jsonld(lang, page) {
   const t = T[lang];
   const contact = { '@type': 'ContactPoint', contactType: 'customer support', telephone: CFG.phone, areaServed: CFG.areaServed, availableLanguage: ['ar', 'en'] };
   if (CFG.email) contact.email = CFG.email;
-  const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', url: `${CFG.site}/`, logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
+  const org = { '@type': 'Organization', '@id': `${CFG.site}/#org`, name: 'TADARO', alternateName: ['تادارو', 'تدارو'], description: ABOUT[lang].short, url: `${CFG.site}/`, sameAs: [CFG.ios], logo: `${CFG.site}/assets/icons/icon-512.png`, telephone: CFG.phone, contactPoint: [contact] };
   if (CFG.email) org.email = CFG.email;
   const site = { '@type': 'WebSite', '@id': `${CFG.site}/#website`, url: `${CFG.site}/`, name: 'TADARO', inLanguage: ['ar', 'en'], publisher: { '@id': `${CFG.site}/#org` } };
   const plans = [['STARTER', 12, 120], ['BUSINESS', 25, 250], ['PRO', 45, 450]];
@@ -197,17 +231,31 @@ function jsonld(lang, page) {
       { '@type': 'Offer', name: `${n} — ${t.price.yearly}`, price: y.toFixed(3), priceCurrency: 'KWD', url: abs(lang, 'pricing'), priceSpecification: { '@type': 'UnitPriceSpecification', price: y.toFixed(3), priceCurrency: 'KWD', billingDuration: 'P1Y' } },
     ]) };
   const graph = [org, site];
-  if (page === 'home' || page === 'pricing' || page === 'features') graph.push(app);
+  if (page === 'home' || page === 'pricing' || page === 'features' || page.startsWith('sol:') || page.startsWith('guide:') || page === 'about') graph.push(app);
   if (page === 'platforms') graph.push({ '@type': 'MobileApplication', name: 'TADARO', operatingSystem: 'iOS 16.4', applicationCategory: 'BusinessApplication', installUrl: CFG.ios, downloadUrl: CFG.ios, inLanguage: ['ar', 'en'], publisher: { '@id': `${CFG.site}/#org` }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KWD' } });
-  if (page === 'faq') graph.push({ '@type': 'FAQPage', inLanguage: lang, mainEntity: FAQ[lang].flatMap((g) => g.items).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-  if (page !== 'home') graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(lang, 'home') }, { '@type': 'ListItem', position: 2, name: t.nav[page], item: abs(lang, page) }] });
-  graph.push({ '@type': 'WebPage', '@id': abs(lang, page) + '#webpage', url: abs(lang, page), name: t.meta[page].title, description: t.meta[page].desc, inLanguage: lang, isPartOf: { '@id': `${CFG.site}/#website` }, dateModified: CFG.updated });
+  const m = meta(lang, page);
+  if (page === 'faq') graph.push(faqNode(lang, FAQ[lang].flatMap((g) => g.items)));
+  if (page.startsWith('sol:')) graph.push(faqNode(lang, SOL[lang].pages[page.slice(4)].faq));
+  if (page === 'about') graph.push(faqNode(lang, ABOUT[lang].faq));
+  if (page.startsWith('guide:')) {
+    const g = GUIDES[lang][page.slice(6)];
+    graph.push({ '@type': 'BlogPosting', '@id': abs(lang, page) + '#article', headline: g.title, description: g.desc, inLanguage: lang, datePublished: CFG.published, dateModified: CFG.updated,
+      author: { '@id': `${CFG.site}/#org` }, publisher: { '@id': `${CFG.site}/#org` }, image: `${CFG.site}/assets/img/og-${lang}.png`, mainEntityOfPage: { '@id': abs(lang, page) + '#webpage' }, about: { '@id': `${CFG.site}/#software` } });
+    if (g.faq?.length) graph.push(faqNode(lang, g.faq));
+  }
+  if (page !== 'home') {
+    const trail = ['home', ...parentOf(page), page];
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: meta(lang, p).name, item: abs(lang, p) })) });
+  }
+  const type = page === 'about' ? 'AboutPage' : (page === 'solutions' || page === 'guides') ? 'CollectionPage' : 'WebPage';
+  graph.push({ '@type': type, '@id': abs(lang, page) + '#webpage', url: abs(lang, page), name: m.title, description: m.desc, inLanguage: lang, isPartOf: { '@id': `${CFG.site}/#website` }, dateModified: CFG.updated });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
 
 function header(lang, page) {
   const t = T[lang], other = lang === 'ar' ? 'en' : 'ar', op = page || 'home';
-  const links = PAGES.map((p) => `<li><a href="${url(lang, p)}"${p === page ? ' aria-current="page"' : ''}>${t.nav[p]}</a></li>`).join('');
+  const cur = (p) => (p === page ? ' aria-current="page"' : parentOf(page || '').includes(p) ? ' aria-current="true"' : '');
+  const links = PAGES.filter((p) => p !== 'home').map((p) => `<li><a href="${url(lang, p)}"${cur(p)}>${t.nav[p]}</a></li>`).join(''); // the logo links home on desktop
   return `<a class="skip" href="#main">${t.skip}</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="${url(lang, 'home')}" aria-label="TADARO — ${esc(t.nav.home)}">${MARK}<span>TADARO</span></a>
@@ -219,7 +267,7 @@ function header(lang, page) {
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(t.menu)}">${I.menu}</button>
 </div></div>
 </header>
-<div class="mobile-menu" id="mobile-menu"><nav aria-label="${esc(t.menu)}"><ul>${PAGES.map((p) => `<li><a href="${url(lang, p)}"${p === page ? ' aria-current="page"' : ''}>${t.nav[p]}${I.chevron}</a></li>`).join('')}
+<div class="mobile-menu" id="mobile-menu"><nav aria-label="${esc(t.menu)}"><ul>${PAGES.map((p) => `<li><a href="${url(lang, p)}"${cur(p)}>${t.nav[p]}${I.chevron}</a></li>`).join('')}
 <li><a href="${url(other, op)}" hreflang="${other}" lang="${other}">${t.otherLang}${I.globe}</a></li></ul></nav>
 <a class="btn btn-primary" href="${url(lang, 'trial')}">${t.cta.trial}</a><a class="btn btn-ghost" href="${CFG.app}" ${ext}>${t.login}</a></div>`;
 }
@@ -228,8 +276,8 @@ function footer(lang) {
   const t = T[lang], other = lang === 'ar' ? 'en' : 'ar';
   return `<footer class="site-footer"><div class="wrap"><div class="f-grid">
 <div class="f-brand"><a class="brand" href="${url(lang, 'home')}" aria-label="TADARO">${MARK}<span>TADARO</span></a><p>${t.footer.about}</p></div>
-<div><h2>${t.footer.product}</h2><ul><li><a href="${url(lang, 'features')}">${t.nav.features}</a></li><li><a href="${url(lang, 'platforms')}">${t.nav.platforms}</a></li><li><a href="${url(lang, 'pricing')}">${t.nav.pricing}</a></li><li><a href="${url(lang, 'trial')}">${t.footer.trial}</a></li><li><a href="${CFG.app}" ${ext}>${t.login}</a></li></ul></div>
-<div><h2>${t.footer.help}</h2><ul><li><a href="${url(lang, 'faq')}">${t.nav.faq}</a></li><li><a href="${url(lang, 'contact')}">${t.nav.contact}</a></li><li><a href="/support/#${lang}">${t.footer.support}</a></li><li><a href="/privacy/#${lang}">${t.footer.privacy}</a></li></ul></div>
+<div><h2>${t.footer.product}</h2><ul><li><a href="${url(lang, 'features')}">${t.nav.features}</a></li><li><a href="${url(lang, 'solutions')}">${t.nav.solutions}</a></li><li><a href="${url(lang, 'platforms')}">${t.nav.platforms}</a></li><li><a href="${url(lang, 'pricing')}">${t.nav.pricing}</a></li><li><a href="${url(lang, 'trial')}">${t.footer.trial}</a></li><li><a href="${CFG.app}" ${ext}>${t.login}</a></li></ul></div>
+<div><h2>${t.footer.help}</h2><ul><li><a href="${url(lang, 'guides')}">${t.nav.guides}</a></li><li><a href="${url(lang, 'faq')}">${t.nav.faq}</a></li><li><a href="${url(lang, 'about')}">${t.nav.about}</a></li><li><a href="${url(lang, 'contact')}">${t.nav.contact}</a></li><li><a href="/support/#${lang}">${t.footer.support}</a></li><li><a href="/privacy/#${lang}">${t.footer.privacy}</a></li></ul></div>
 <div><h2>${t.footer.contact}</h2><ul><li><a href="${wa(t.msg.general)}" ${ext}>WhatsApp</a></li><li><a href="tel:${CFG.phone}"><span class="ltr">${CFG.phoneDisplay}</span></a></li>${CFG.email ? `<li><a href="${mailto()}"><span class="ltr">${CFG.email}</span></a></li>` : ''}<li><a href="${url(other, 'home')}" hreflang="${other}" lang="${other}">${t.otherLang}</a></li></ul></div>
 </div><div class="f-bottom"><span class="ltr">© 2026 TADARO</span><span>${t.footer.kwd}</span></div></div>
 <a class="wa-float" href="${wa(t.msg.general)}" ${ext} aria-label="${esc(t.waFloat)}">${LOGO.whatsapp}<span>${t.waShort}</span></a></footer>`;
@@ -247,9 +295,9 @@ ${footer(lang)}
 `;
 
 /* ---------- Sections ---------- */
-const pageHero = (lang, page, h1, lead) => `<section class="page-hero"><div class="wrap">
-<nav aria-label="${esc(T[lang].crumbs)}"><ol class="crumbs"><li><a href="${url(lang, 'home')}">${T[lang].nav.home}</a></li><li aria-current="page">${T[lang].nav[page]}</li></ol></nav>
-<h1>${h1}</h1><p class="lead">${lead}</p></div></section>`;
+const pageHero = (lang, page, h1, lead, extra = '') => `<section class="page-hero"><div class="wrap">
+<nav aria-label="${esc(T[lang].crumbs)}"><ol class="crumbs">${['home', ...parentOf(page)].map((p) => `<li><a href="${url(lang, p)}">${esc(meta(lang, p).name)}</a></li>`).join('')}<li aria-current="page">${esc(meta(lang, page).name)}</li></ol></nav>
+<h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
 
 function hero(lang) {
   const t = T[lang], h = t.hero;
@@ -488,6 +536,84 @@ ${field('plan', tp.plan, `<select id="f-plan" name="plan" data-label="${esc(tp.p
   return [pageHero(lang, 'trial', tp.h1, tp.lead), `<section class="section-tight" style="padding-top:24px"><div class="wrap trial-grid">${form}${side}</div></section>`].join('\n');
 };
 
+/* ---------- Solutions, guides and About ---------- */
+const SHOT_ALT = { home: 'appHome', approve: 'appApprove', documents: 'appDocuments', team: 'appTeam', notifications: 'appNotifications' };
+const visual = (lang, key) => {
+  const [kind, name] = key.split(':'), t = T[lang];
+  return kind === 'shot' ? `<div class="phones">${shot(name, t.alt[SHOT_ALT[name]])}</div>` : mock[name](t.alt[name]);
+};
+const solCard = (lang, k) => { const x = SOL[lang].pages[k]; return `<a class="card intent reveal" href="${url(lang, 'sol:' + k)}"><span class="ico">${I[x.icon]}</span><span class="tx"><b>${x.eyebrow}</b><span>${x.card}</span></span>${I.chevron}</a>`; };
+const guideCard = (lang, k) => { const g = GUIDES[lang][k]; return `<a class="card guide-card reveal" href="${url(lang, 'guide:' + k)}"><span class="g-meta">${GUI[lang].read(g.readMin)}</span><b>${g.title}</b><span>${g.desc}</span><span class="link">${GUI[lang].readGuide}${I.arrow}</span></a>`; };
+const answerBox = (label, text) => `<div class="answer reveal"><p class="eyebrow">${label}</p><p>${text}</p></div>`;
+const heroCtas = (lang) => `<div class="cta-row" style="justify-content:center;margin-top:28px"><a class="btn btn-primary" href="${url(lang, 'trial')}">${T[lang].cta.trial}${I.arrow}</a><a class="btn btn-ghost" href="${wa(T[lang].msg.demo)}" ${ext}>${T[lang].cta.demo}</a></div>`;
+
+build.solutions = (lang) => {
+  const h = SOL[lang].hub, group = (g) => `<div class="intents">${SOL_ORDER.filter((k) => SOL[lang].pages[k].group === g).map((k) => solCard(lang, k)).join('')}</div>`;
+  return [pageHero(lang, 'solutions', h.h1, h.lead),
+    `<section class="section-tight" style="padding-top:24px"><div class="wrap"><h2 class="sub-h">${h.byNeed}</h2>${group('need')}<h2 class="sub-h">${h.byType}</h2>${group('type')}</div></section>`,
+    `<section class="section" style="background:var(--bg2)"><div class="wrap"><div class="head reveal"><h2 class="h2">${h.guidesH2}</h2><p class="lead">${h.guidesLead}</p></div><div class="guide-grid">${GUIDE_ORDER.slice(0, 4).map((k) => guideCard(lang, k)).join('')}</div><p style="margin-top:28px"><a class="link" href="${url(lang, 'guides')}">${h.allGuides}${I.arrow}</a></p></div></section>`,
+    offer(lang)].join('\n');
+};
+
+build.sol = (lang, k) => {
+  const x = SOL[lang].pages[k], c = SOL[lang].common;
+  const rows = x.sections.map(([h, p, items, vis], i) => `<div class="fdetail${i % 2 ? ' rev' : ''}"><div class="txt reveal"><h2>${h}</h2><p>${p}</p>${ticks(items)}</div><div class="vis reveal">${visual(lang, vis)}</div></div>`).join('');
+  return [pageHero(lang, 'sol:' + k, x.h1, x.lead, heroCtas(lang)),
+    `<section class="section-tight" style="padding-top:8px"><div class="wrap narrow">${answerBox(c.answerLabel, x.answer)}</div></section>`,
+    `<section style="padding-bottom:40px"><div class="wrap">${rows}</div></section>`,
+    `<section class="section-tight" style="background:var(--bg2)"><div class="wrap"><h2 class="h2 reveal">${c.audienceH2}</h2><ul class="aud reveal">${x.audience.map((a) => `<li>${I.check}<span>${a}</span></li>`).join('')}</ul></div></section>`,
+    `<section class="section"><div class="wrap"><div class="head center reveal"><h2 class="h2">${c.faqH2}</h2></div>${faqList(x.faq)}</div></section>`,
+    `<section class="section-tight" style="padding-top:0"><div class="wrap"><h2 class="sub-h">${c.relatedH2}</h2><div class="intents">${x.related.map((r) => solCard(lang, r)).join('')}</div><h2 class="sub-h">${c.guidesH2}</h2><div class="guide-grid">${x.guides.map((g) => guideCard(lang, g)).join('')}</div></div></section>`,
+    offer(lang)].join('\n');
+};
+
+build.guides = (lang) => {
+  const h = GUIDES_HUB[lang];
+  return [pageHero(lang, 'guides', h.h1, h.lead),
+    `<section class="section-tight" style="padding-top:24px"><div class="wrap"><div class="guide-grid">${GUIDE_ORDER.map((k) => guideCard(lang, k)).join('')}</div></div></section>`,
+    offer(lang)].join('\n');
+};
+
+const block = ([type, v]) => {
+  if (type === 'p') return `<p>${v}</p>`;
+  if (type === 'h2') return `<h2>${v}</h2>`;
+  if (type === 'ul' || type === 'ol') return `<${type}>${v.map((x) => `<li>${x}</li>`).join('')}</${type}>`;
+  if (type === 'callout') return `<div class="callout">${I.info}<span>${v}</span></div>`;
+  if (type === 'table') return `<div class="table-scroll"><table class="prose-t"><thead><tr>${v.head.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${v.rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  throw new Error('Unknown block ' + type);
+};
+
+build.guide = (lang, k) => {
+  const g = GUIDES[lang][k], u = GUI[lang];
+  const metaLine = `<p class="g-dates"><span>${u.published}: <time datetime="${CFG.published}">${fmtDate(lang, CFG.published)}</time></span><span>${u.updated}: <time datetime="${CFG.updated}">${fmtDate(lang, CFG.updated)}</time></span><span>${u.read(g.readMin)}</span><span>${u.by}</span></p>`;
+  const others = GUIDE_ORDER.filter((x) => x !== k).slice(0, 3);
+  return [pageHero(lang, 'guide:' + k, g.title, g.desc, metaLine),
+    `<section class="section-tight" style="padding-top:8px"><div class="wrap narrow"><article class="prose">
+<div class="answer"><p class="eyebrow">${u.summary}</p><ul>${g.summary.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+${g.body.map(block).join('\n')}
+${g.faq?.length ? `<h2>${u.faq}</h2>${faqList(g.faq)}` : ''}
+${g.sources?.length ? `<h2>${u.sources}</h2><ol class="sources">${g.sources.map(([tt, href]) => `<li><a href="${href}" ${ext}>${tt}</a></li>`).join('')}</ol>` : ''}
+</article></div></section>`,
+    `<section class="section-tight" style="background:var(--bg2)"><div class="wrap"><h2 class="sub-h">${u.related}</h2><div class="intents">${g.related.map((r) => solCard(lang, r)).join('')}</div><h2 class="sub-h">${u.more}</h2><div class="guide-grid">${others.map((o) => guideCard(lang, o)).join('')}</div></div></section>`,
+    offer(lang)].join('\n');
+};
+
+build.about = (lang) => {
+  const a = ABOUT[lang];
+  return [pageHero(lang, 'about', a.h1, a.lead),
+    `<section class="section-tight" style="padding-top:8px"><div class="wrap narrow"><div class="prose">
+<h2>${a.defH2}</h2><p>${a.def}</p>
+<h2>${a.factsH2}</h2><div class="table-scroll"><table class="prose-t"><tbody>${a.facts.map(([l, v]) => `<tr><th scope="row">${l}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
+<h2>${a.linksH2}</h2><ul>${a.links.map(([l, h]) => `<li>${l}: <a href="${h}" ${ext}><span class="ltr">${h.replace(/^https:\/\//, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul>
+<h2>${a.brandH2}</h2><p>${a.brandLead}</p>
+<div class="answer"><p class="eyebrow">${a.shortLabel}</p><p>${a.short}</p></div>
+<div class="answer"><p class="eyebrow">${a.longLabel}</p><p>${a.long}</p></div>
+<div class="brand-logo"><img src="/assets/icons/icon-512.png" width="96" height="96" alt="${esc(lang === 'ar' ? 'شعار TADARO' : 'TADARO logo')}" loading="lazy"><div><b>${a.logoLabel}</b><a class="link" href="/assets/icons/icon-512.png" download="tadaro-logo.png">${a.logoDl}${I.arrow}</a></div></div>
+<h2>${SOL[lang].common.faqH2}</h2>${faqList(a.faq)}
+</div></div></section>`,
+    offer(lang)].join('\n');
+};
+
 /* ---------- Write ---------- */
 function out(rel, html) {
   const p = join(ROOT, rel);
@@ -495,7 +621,7 @@ function out(rel, html) {
   writeFileSync(p, html);
 }
 for (const lang of ['ar', 'en']) {
-  for (const page of ALL) out((lang === 'ar' ? '' : 'en/') + slug[page] + 'index.html', layout(lang, page, build[page](lang)));
+  for (const page of ALL) out(url(lang, page).slice(1) + 'index.html', layout(lang, page, (build[page] || build[page.split(':')[0]])(lang, page.split(':')[1])));
 }
 
 // 404 (bilingual, not indexed)

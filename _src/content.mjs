@@ -14,7 +14,7 @@ const ar = {
     contact: { title: 'تواصل معنا | اطلب عرضًا تجريبيًا لبرنامج TADARO', desc: 'تواصل مع فريق TADARO عبر واتساب أو الهاتف أو البريد الإلكتروني لبدء التجربة المجانية، أو حجز عرض تجريبي، أو طلب عرض سعر لباقة ENTERPRISE.' },
   },
   ogAlt: 'TADARO — منصة إدارة الموارد البشرية والحضور للشركات',
-  nav: { home: 'الرئيسية', features: 'المزايا', platforms: 'المنصات', pricing: 'الأسعار', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', trial: 'التجربة المجانية' },
+  nav: { home: 'الرئيسية', features: 'المزايا', platforms: 'المنصات', pricing: 'الأسعار', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', trial: 'التجربة المجانية', solutions: 'الحلول', guides: 'الأدلة', about: 'عن TADARO' },
   skip: 'انتقل إلى المحتوى', mainNav: 'القائمة الرئيسية', crumbs: 'مسار الصفحة', otherLang: 'English', login: 'تسجيل الدخول', menu: 'القائمة',
   cta: { trial: 'ابدأ تجربتك المجانية', trialShort: 'ابدأ مجانًا', demo: 'اطلب عرضًا تجريبيًا' },
   msg: {
@@ -192,7 +192,7 @@ const en = {
     contact: { title: 'Contact | Book a Demo of TADARO HR Software', desc: 'Reach the TADARO team on WhatsApp, by phone or by email to start your 60-day free trial, book a demo or request an ENTERPRISE quote.' },
   },
   ogAlt: 'TADARO — HR and attendance platform for companies',
-  nav: { home: 'Home', features: 'Features', platforms: 'Platforms', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact', trial: 'Free trial' },
+  nav: { home: 'Home', features: 'Features', platforms: 'Platforms', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact', trial: 'Free trial', solutions: 'Solutions', guides: 'Guides', about: 'About' },
   skip: 'Skip to content', mainNav: 'Main navigation', crumbs: 'Breadcrumb', otherLang: 'العربية', login: 'Log in', menu: 'Menu',
   cta: { trial: 'Start Your Free Trial', trialShort: 'Start free', demo: 'Book a Demo' },
   msg: {
