@@ -18,15 +18,14 @@ export const CFG = {
   site: 'https://tadaro.sdesigner.store',
   app: 'https://hr.sdesigner.store',
   ios: 'https://apps.apple.com/kw/app/id6842859874',
-  // Set the Google Play URL here when the Android app is published; the site switches from "Coming soon" automatically.
-  android: '',
+  android: 'https://play.google.com/store/apps/details?id=com.smartdesigner.tadaro',
   phone: '+96551451451',
   phoneDisplay: '+965\u00a051451451',
   wa: '96551451451',
   email: (process.env.TADARO_CONTACT_EMAIL || '').trim(),
   updated: '2026-12-06',
   published: '2026-12-06', // first publication date of the guides and solution pages
-  version: '6',
+  version: '7',
   // Approximate exchange rates: units of each currency per 1 KWD. Display only (prices are set in KWD).
   // Update by hand from time to time; no live rate service is used.
   // USD is shown under every price; if you change its rate, update the '1 KWD ≈ … USD' note in price.fine (content.mjs).
@@ -234,18 +233,19 @@ function jsonld(lang, page) {
   const plans = [['STARTER', 12, 120], ['BUSINESS', 25, 250], ['PRO', 45, 450]];
   const screenshots = ['home', 'approve', 'documents', 'team', 'notifications'].map((n) => `${CFG.site}/assets/img/app-${n}-720.webp`);
   const app = { '@type': 'SoftwareApplication', '@id': `${CFG.site}/#software`, name: 'TADARO', alternateName: 'TADARO HR', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Human Resources',
-    operatingSystem: 'Web, Windows, macOS, iOS', url: abs(lang, 'home'), description: t.meta.home.desc, disambiguatingDescription: A.disamb, inLanguage: lang, publisher: ORG, provider: ORG,
+    operatingSystem: 'Web, Windows, macOS, iOS, Android', url: abs(lang, 'home'), description: t.meta.home.desc, disambiguatingDescription: A.disamb, inLanguage: lang, publisher: ORG, provider: ORG,
     image: { '@id': `${CFG.site}/#logo` }, screenshot: screenshots, featureList: A.featureList, softwareHelp: { '@type': 'CreativeWork', url: `${CFG.site}/support/` },
-    downloadUrl: CFG.ios, installUrl: CFG.app, sameAs: [CFG.ios], hasPart: { '@id': `${CFG.site}/#ios-app` },
+    downloadUrl: [CFG.ios, CFG.android], installUrl: CFG.app, sameAs: [CFG.ios, CFG.android], hasPart: [{ '@id': `${CFG.site}/#ios-app` }, { '@id': `${CFG.site}/#android-app` }],
     offers: plans.flatMap(([n, m, y]) => [
       { '@type': 'Offer', name: `${n} — ${t.price.monthly}`, price: m.toFixed(3), priceCurrency: 'KWD', url: abs(lang, 'pricing'), priceSpecification: { '@type': 'UnitPriceSpecification', price: m.toFixed(3), priceCurrency: 'KWD', billingDuration: 'P1M' } },
       { '@type': 'Offer', name: `${n} — ${t.price.yearly}`, price: y.toFixed(3), priceCurrency: 'KWD', url: abs(lang, 'pricing'), priceSpecification: { '@type': 'UnitPriceSpecification', price: y.toFixed(3), priceCurrency: 'KWD', billingDuration: 'P1Y' } },
     ]) };
   const iosApp = { '@type': 'MobileApplication', '@id': `${CFG.site}/#ios-app`, name: 'TADARO', alternateName: 'TADARO HR', operatingSystem: 'iOS 16.4', applicationCategory: 'BusinessApplication', applicationSubCategory: 'Human Resources',
     url: CFG.ios, installUrl: CFG.ios, downloadUrl: CFG.ios, sameAs: [CFG.ios], inLanguage: ['ar', 'en'], publisher: ORG, screenshot: screenshots, isPartOf: { '@id': `${CFG.site}/#software` }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KWD' } };
+  const androidApp = { ...iosApp, '@id': `${CFG.site}/#android-app`, operatingSystem: 'Android', url: CFG.android, installUrl: CFG.android, downloadUrl: CFG.android, sameAs: [CFG.android] };
   const graph = [org, site];
   if (page === 'home' || page === 'pricing' || page === 'features' || page === 'platforms' || page.startsWith('sol:') || page.startsWith('guide:') || page === 'about') graph.push(app);
-  if (page === 'home' || page === 'platforms' || page === 'about') graph.push(iosApp);
+  if (page === 'home' || page === 'platforms' || page === 'about') graph.push(iosApp, androidApp);
   const m = meta(lang, page);
   if (page === 'faq') graph.push(faqNode(lang, FAQ[lang].flatMap((g) => g.items)));
   if (page.startsWith('sol:')) graph.push(faqNode(lang, SOL[lang].pages[page.slice(4)].faq));
@@ -476,11 +476,11 @@ const build = {
 
   platforms: (lang) => {
     const t = T[lang], pp = t.platformsPage;
-    const store = `<div class="store-row"><a class="store-badge" href="${CFG.ios}" ${ext}><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="${esc(pp.badgeAlt)}"></a>${CFG.android ? `<a class="btn btn-ghost" href="${CFG.android}" ${ext}>${LOGO.play}Google Play</a>` : `<span class="soon-badge">${LOGO.play}Google Play — ${t.platforms.soon}</span>`}</div>`;
+    const store = `<div class="store-row"><a class="store-badge" href="${CFG.ios}" ${ext}><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="${esc(pp.badgeAlt)}"></a><a class="store-badge" href="${CFG.android}" ${ext}><img src="/assets/img/google-play-badge.svg" width="162" height="48" alt="${esc(pp.playAlt)}"></a></div>`;
     const guide = (id, logo, [h, p, arr]) => `<article class="card reveal" id="${id}"><h3>${logo}${h}</h3><p>${p}</p><ol class="steps-list">${arr.map((x) => `<li><span>${x}</span></li>`).join('')}</ol></article>`;
     return [pageHero(lang, 'platforms', pp.h1, pp.lead),
       `<section class="section-tight" style="padding-top:24px"><div class="wrap"><h2 class="sr-only">${t.platforms.h2}</h2>${platformCards(lang)}</div></section>`,
-      `<section class="section" id="ios" style="background:var(--bg2)"><div class="wrap"><div class="grid-2" style="align-items:center;gap:clamp(32px,5vw,72px)"><div class="reveal"><p class="eyebrow">iPhone · iPad</p><h2 class="h2">${pp.iosH2}</h2><p class="lead" style="margin-top:16px">${pp.iosLead}</p>${ticks(pp.iosItems)}${store}<p class="fine" style="text-align:start">${pp.iosNote}</p></div><div class="reveal"><div class="phones">${shot('home', t.alt.appHome)}${shot('documents', t.alt.appDocuments)}</div></div></div></div></section>`,
+      `<section class="section" id="ios" style="background:var(--bg2)"><div class="wrap"><div class="grid-2" style="align-items:center;gap:clamp(32px,5vw,72px)"><div class="reveal"><p class="eyebrow">${pp.mobileEyebrow}</p><h2 class="h2">${pp.iosH2}</h2><p class="lead" style="margin-top:16px">${pp.iosLead}</p>${ticks(pp.iosItems)}${store}<p class="fine" style="text-align:start">${pp.iosNote}</p></div><div class="reveal"><div class="phones">${shot('home', t.alt.appHome)}${shot('documents', t.alt.appDocuments)}</div></div></div></div></section>`,
       `<section class="section" id="install"><div class="wrap"><div class="head reveal"><p class="eyebrow">${pp.installEyebrow}</p><h2 class="h2">${pp.installH2}</h2><p class="lead">${pp.installLead}</p></div>
 <div class="guide">${guide('install-web', I.globe, pp.web)}${guide('install-windows', LOGO.windows, pp.windows)}${guide('install-macos', LOGO.apple, pp.macos)}${guide('install-android', LOGO.android, pp.android)}</div>
 <div class="callout reveal">${I.info}<span>${pp.pwaNote}</span></div>

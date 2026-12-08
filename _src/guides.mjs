@@ -105,7 +105,7 @@ export const GUIDES_AR = {
         ['تطبيق على الهاتف مع الموقع الجغرافي', 'لا يحتاج أجهزة، يناسب الفروع المتعددة', 'يحتاج هاتفًا ذكيًا واتصالًا بالإنترنت'],
       ] }],
       ['p', 'لا توجد طريقة مثالية لكل الشركات، لكن الاتجاه العام هو الاعتماد على الهاتف لأنه موجود مع كل موظف ولا يتطلب شراء معدات لكل فرع. تعرّف أكثر على <a href="/guides/gps-attendance-benefits/">فوائد تسجيل الحضور بالموقع الجغرافي</a>.'],
-      ['callout', 'في TADARO يسجّل الموظف حضوره من تطبيق iPhone بضغطة «تسجيل الحضور»، فيُقرأ موقعه مرة واحدة ويُقارَن بالنطاق المسموح لموقع العمل، دون أي جهاز بصمة ودون تتبع في الخلفية.'],
+      ['callout', 'في TADARO يسجّل الموظف حضوره من تطبيق الهاتف بضغطة «تسجيل الحضور»، فيُقرأ موقعه مرة واحدة ويُقارَن بالنطاق المسموح لموقع العمل، دون أي جهاز بصمة ودون تتبع في الخلفية.'],
       ['p', 'وأيًا كانت الطريقة التي تختارها، احرص على أن يكون التسجيل فرديًا لكل موظف، وأن يُحفظ معه الوقت بدقة، وأن تصل البيانات إلى المشرف دون نقل يدوي. فكل خطوة نقل يدوي هي فرصة لخطأ أو نسيان، وكل دقيقة يقضيها المشرف في تجميع الدفاتر هي دقيقة لا يقضيها في إدارة فريقه.'],
       ['h2', 'ما الذي يجب مراجعته يوميًا؟'],
       ['p', 'المراجعة اليومية القصيرة توفر عليك ساعات في نهاية الشهر. ركّز على هذه المؤشرات:'],
@@ -373,7 +373,7 @@ export const GUIDES_AR = {
         ['يتقبله الموظفون عادة بسهولة', 'يثير القلق ويضعف الثقة'],
       ] }],
       ['p', 'لمعظم الشركات، التحقق عند التسجيل كافٍ تمامًا لهدف ضبط الحضور، ولا مبرر لجمع بيانات أكثر مما يلزم.'],
-      ['callout', 'في TADARO يُقرأ الموقع مرة واحدة فقط عند ضغط الموظف على «تسجيل الحضور» في تطبيق iPhone، ويُقارَن بالنطاق المسموح لموقع العمل، ولا يُتتبع الموظف في الخلفية أبدًا. وتُحفظ دقة الموقع والمسافة مع كل سجل.'],
+      ['callout', 'في TADARO يُقرأ الموقع مرة واحدة فقط عند ضغط الموظف على «تسجيل الحضور» في تطبيق الهاتف، ويُقارَن بالنطاق المسموح لموقع العمل، ولا يُتتبع الموظف في الخلفية أبدًا. وتُحفظ دقة الموقع والمسافة مع كل سجل.'],
       ['h2', 'ما اعتبارات الخصوصية التي يجب مراعاتها؟'],
       ['p', 'الموقع الجغرافي معلومة حساسة، والتعامل معها باحترام يحمي الشركة ويكسب ثقة الموظفين. هذه ممارسات ننصح بها:'],
       ['ul', [
@@ -392,13 +392,13 @@ export const GUIDES_AR = {
       ['p', 'نجاح التسجيل بالموقع الجغرافي يعتمد على طريقة الإعلان عنه أكثر مما يعتمد على التقنية. اجمع الموظفين أو مشرفي الفروع، واشرح لهم أن الهدف هو توثيق الحضور بعدل للجميع، وأن الموقع يُقرأ لحظة الضغط على زر التسجيل فقط. أجب عن أسئلتهم بصراحة، ووضّح من يستطيع رؤية السجلات.'],
       ['p', 'ثم ابدأ بفترة تجريبية في فرع واحد، وراجع الحالات التي ظهر فيها التسجيل خارج النطاق لمعرفة ما إذا كان السبب نطاقًا ضيقًا أو ضعفًا في الإشارة داخل المبنى. عندما يرى الموظفون أن النظام عادل وواضح، يتحول من مصدر قلق إلى وسيلة تحمي حقوقهم، لأن سجلهم الموثق يثبت التزامهم بالمواعيد.'],
       ['h2', 'هل تناسب هذه الطريقة شركتك؟'],
-      ['p', 'إذا كان لديك أكثر من فرع، أو تريد التخلص من دفاتر التوقيع وأجهزة البصمة، أو يعمل موظفوك في مواقع متعددة، فالتسجيل بالموقع الجغرافي خيار عملي يستحق التجربة. ويعمل التطبيق حاليًا على iPhone وiPad، وتعرّف على كل المنصات في صفحة <a href="/platforms/">المنصات</a>، أو جرّب النظام عبر <a href="/trial/">التجربة المجانية لمدة 60 يومًا</a>.'],
+      ['p', 'إذا كان لديك أكثر من فرع، أو تريد التخلص من دفاتر التوقيع وأجهزة البصمة، أو يعمل موظفوك في مواقع متعددة، فالتسجيل بالموقع الجغرافي خيار عملي يستحق التجربة. ويعمل التطبيق على iOS وAndroid، وتعرّف على كل المنصات في صفحة <a href="/platforms/">المنصات</a>، أو جرّب النظام عبر <a href="/trial/">التجربة المجانية لمدة 60 يومًا</a>.'],
     ],
     faq: [
       ['هل يتتبع النظام موقع الموظف طوال اليوم؟', 'في TADARO لا، إذ يُقرأ الموقع مرة واحدة عند تسجيل الحضور فقط، ولا يوجد أي تتبع في الخلفية.'],
       ['ماذا لو كانت دقة الموقع ضعيفة داخل المبنى؟', 'تُحفظ دقة القراءة والمسافة عن موقع العمل مع كل سجل، فيستطيع المشرف مراجعة الحالات غير الواضحة واتخاذ قرار عادل.'],
       ['هل أحتاج جهاز بصمة مع هذه الطريقة؟', 'لا، التسجيل يتم من هاتف الموظف مع التحقق من الموقع الجغرافي، دون أي جهاز بصمة.'],
-      ['هل يعمل التسجيل على هواتف Android؟', 'تطبيق TADARO متاح حاليًا على iPhone وiPad، وتطبيق Android قادم قريبًا على Google Play.'],
+      ['هل يعمل التسجيل على هواتف Android؟', 'نعم. تطبيق TADARO متاح على Google Play لهواتف Android، وعلى App Store لأجهزة iPhone وiPad.'],
     ],
     sources: [],
     related: ['attendance', 'multi-branch', 'employee-management'],
@@ -504,7 +504,7 @@ export const GUIDES_AR = {
         ['PRO', 'حتى 100', 'حتى 10', '45 د.ك', '450 د.ك'],
         ['ENTERPRISE', 'أكثر من 100', 'حسب الحاجة', 'عرض سعر خاص', 'عرض سعر خاص'],
       ] }],
-      ['p', 'الاشتراك السنوي يعادل سعر 10 أشهر، أي أنك توفر شهرين كاملين. ولا توجد رسوم إعداد، ولا توجد باقة مدى الحياة. وتشمل الباقة كل المنصات: الويب، وتطبيق Windows وmacOS القابل للتثبيت من المتصفح، وتطبيق iPhone. التفاصيل الكاملة في <a href="/pricing/">صفحة الأسعار</a>.'],
+      ['p', 'الاشتراك السنوي يعادل سعر 10 أشهر، أي أنك توفر شهرين كاملين. ولا توجد رسوم إعداد، ولا توجد باقة مدى الحياة. وتشمل الباقة كل المنصات: الويب، وتطبيق Windows وmacOS القابل للتثبيت من المتصفح، وتطبيق الهاتف على iOS وAndroid. التفاصيل الكاملة في <a href="/pricing/">صفحة الأسعار</a>.'],
       ['h2', 'أمثلة عملية: أي باقة تناسب شركتك؟'],
       ['ul', [
         '<strong>مقهى بـ 15 موظفًا وفرع واحد:</strong> باقة STARTER بسعر 12 دينارًا شهريًا أو 120 دينارًا سنويًا.',
@@ -607,7 +607,7 @@ export const GUIDES_EN = {
         'Review the daily attendance view with the branch supervisor each week.',
         'Score the system against your original problem list, not against the demo.',
       ]],
-      ['callout', 'TADARO covers employee records, location-verified attendance from the iPhone app, weekly shift rosters, requests and approvals, document expiry alerts and role-based access, in Arabic and English. Every plan includes the same features, and new customers get a 60-day free trial with no card required. See the <a href="/en/features/">full feature list</a>.'],
+      ['callout', 'TADARO covers employee records, location-verified attendance from the mobile app, weekly shift rosters, requests and approvals, document expiry alerts and role-based access, in Arabic and English. Every plan includes the same features, and new customers get a 60-day free trial with no card required. See the <a href="/en/features/">full feature list</a>.'],
       ['p', 'Choosing an HR system is less about finding the most powerful product and more about finding the one your team will actually use every day. Start with your problem list, test with real people, and be clear about what is and is not included. When you are ready, you can <a href="/en/trial/">request a free TADARO trial</a> and run the process above.'],
     ],
     faq: [
@@ -683,7 +683,7 @@ export const GUIDES_EN = {
       ]}],
       ['h2', 'How do I introduce a new attendance system to staff?'],
       ['p', 'Explain why you are changing, what data is collected and how it will be used. Run a short pilot in one branch, fix any confusion, then roll out. Be consistent: apply the same rules to everyone, including senior staff.'],
-      ['callout', 'In TADARO, employees record attendance from the iPhone app; location is read once at clock-in and checked against the allowed area. The web dashboard then shows first in, last out, hours worked against the shift, late arrivals, early leave, missing clock-ins and overtime. Learn more on the <a href="/en/solutions/attendance/">attendance solution page</a>.'],
+      ['callout', 'In TADARO, employees record attendance from the mobile app; location is read once at clock-in and checked against the allowed area. The web dashboard then shows first in, last out, hours worked against the shift, late arrivals, early leave, missing clock-ins and overtime. Learn more on the <a href="/en/solutions/attendance/">attendance solution page</a>.'],
       ['p', 'Organised attendance is a routine, not a one-off project. Clear rules, reliable records, a proper schedule and a daily review will save hours every month and make conversations with employees fairer and calmer.'],
     ],
     faq: [
@@ -820,7 +820,7 @@ export const GUIDES_EN = {
       ]}],
       ['h2', 'What should a restaurant look for in HR software?'],
       ['p', 'Look for shift rosters per branch, mobile clock-in for staff, quick approvals from the manager’s phone, document expiry alerts and an Arabic and English interface. Avoid tools designed only for office workers with fixed hours.'],
-      ['callout', 'TADARO supports weekly shift rosters per branch with morning and evening shifts, location-verified attendance from the iPhone app, requests and approvals from web or phone, and document expiry alerts. A single café with up to 20 employees fits the STARTER plan at 12 KWD per month. See the <a href="/en/solutions/restaurants-cafes/">restaurants and cafés solution</a>.'],
+      ['callout', 'TADARO supports weekly shift rosters per branch with morning and evening shifts, location-verified attendance from the mobile app, requests and approvals from web or phone, and document expiry alerts. A single café with up to 20 employees fits the STARTER plan at 12 KWD per month. See the <a href="/en/solutions/restaurants-cafes/">restaurants and cafés solution</a>.'],
       ['p', 'Good HR in a restaurant or café is mostly good organisation: a roster published early, attendance recorded reliably, requests handled before the shift, and documents renewed on time. Get those basics right and managers can focus on service instead of chasing paperwork. You can <a href="/en/trial/">try TADARO free for 60 days</a> with one branch.'],
     ],
     faq: [
@@ -979,7 +979,7 @@ export const GUIDES_EN = {
         'Adjust allowed areas where genuine clock-ins are being rejected.',
         'Roll out to other branches with the same explanation.',
       ]],
-      ['callout', 'In TADARO, employees tap “Record attendance” in the iPhone app; location is read once at clock-in, checked against the allowed area of the work location, and never tracked in the background. Accuracy and distance are saved with each record. The app has no ads, no tracking and no third-party analytics. See the <a href="/en/solutions/attendance/">attendance solution</a> and <a href="/en/platforms/">supported platforms</a>.'],
+      ['callout', 'In TADARO, employees tap “Record attendance” in the mobile app; location is read once at clock-in, checked against the allowed area of the work location, and never tracked in the background. Accuracy and distance are saved with each record. The app has no ads, no tracking and no third-party analytics. See the <a href="/en/solutions/attendance/">attendance solution</a> and <a href="/en/platforms/">supported platforms</a>.'],
       ['p', '<strong>GPS attendance</strong> gives businesses reliable, location-verified records without hardware, as long as it is set up thoughtfully and explained honestly to employees. Choose a system that respects privacy by design and you get better data and better trust at the same time.'],
     ],
     faq: [
@@ -1103,7 +1103,7 @@ export const GUIDES_EN = {
         ['PRO', 'Up to 100', 'Up to 10', '45 KWD', '450 KWD'],
         ['ENTERPRISE', 'More than 100', 'As needed', 'Custom quote', 'Custom quote'],
       ]}],
-      ['p', 'Yearly billing costs the same as 10 months, so you save two months compared with paying monthly. There are no setup fees, and all platforms (web, Windows and macOS as an installable web app, and the iOS app) are included in the same subscription. Full details are on the <a href="/en/pricing/">pricing page</a>.'],
+      ['p', 'Yearly billing costs the same as 10 months, so you save two months compared with paying monthly. There are no setup fees, and all platforms (web, Windows and macOS as an installable web app, and the iOS and Android app) are included in the same subscription. Full details are on the <a href="/en/pricing/">pricing page</a>.'],
       ['h2', 'Which plan fits my business? Worked examples'],
       ['p', 'Choose the plan by whichever limit you hit first: employees or branches.'],
       ['ul', [

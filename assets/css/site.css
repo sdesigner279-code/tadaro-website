@@ -534,3 +534,4 @@ html[lang="ar"] .prose>h2{font-size:clamp(21px,2.3vw,26px)}
 .brand-logo img{border-radius:22px;flex:none}
 .brand-logo b{display:block;margin-bottom:4px;color:var(--ink)}
 @media (max-width:620px){.prose{font-size:16.5px}.prose-t{font-size:14.5px}.prose-t th,.prose-t td{padding:10px 12px}.answer{padding:18px}}
+.nocase{text-transform:none}
